@@ -1,14 +1,7 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import {EventService, HeatService, StartService} from "../../../../core/service/api";
-import {Start, StartImpl} from "../../../../core/model/start/start.model";
-import {MeetingEventLivetiming} from "../../../../core/model/meeting/meeting-event-livetiming.model";
-import {MeetingImpl, MeetingStates} from "../../../../core/model/meeting/meeting.model";
-import {Subscription} from "rxjs";
+import {Observable, Subscription, map, of, switchMap} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
-import {StartListTileConfig} from "../../../../core/model/start/start-list-tile-config.model";
-import {HeatImpl} from "../../../../core/model/start/heat.model";
 import {ActivatedRoute, RouterLink} from "@angular/router";
-import {FetchingModel} from "../../../../core/model/common/fetching.model";
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {LivetimingHeaderComponent} from './livetiming-header/livetiming-header.component';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
@@ -17,9 +10,11 @@ import {NoContentComponent} from '../../../../shared/elements/no-content/no-cont
 import {LivetimingControlsComponent} from './livetiming-controls/livetiming-controls.component';
 import {TranslateModule} from '@ngx-translate/core';
 import {UserDataService} from "../../../../core/service/user-data.service";
-import {AthleteRelation} from "../../../../core/model/user/follower.model";
 import {MatIcon} from "@angular/material/icon";
 import {BtnComponent} from "../../../../shared/elements/buttons/btn/btn.component";
+import {EventService, HeatService, StartService, Start, StartImpl, MeetingEventLivetiming, MeetingImpl, MeetingStates, StartListTileConfig, Heat, HeatImpl, FetchingModel, AthleteRelation, LiveStatusImpl} from '@swimresults/angular';
+import {LiveStatusService} from "../../../../core/service/live-status.service";
+import {LiveStatusBannerComponent} from "./live-status-banner/live-status-banner.component";
 
 export interface ChangeHeatEvent {
     name: "event" | "heat" | "all" | "nothing";
@@ -34,7 +29,7 @@ export interface LiveSettingsData {
     selector: 'sr-livetiming',
     templateUrl: './livetiming.component.html',
     styleUrls: ['./livetiming.component.scss'],
-    imports: [SpinnerComponent, LivetimingHeaderComponent, PanelComponent, LivetimingTableComponent, NoContentComponent, LivetimingControlsComponent, TranslateModule, RouterLink, MatIcon, BtnComponent]
+    imports: [SpinnerComponent, LiveStatusBannerComponent, LivetimingHeaderComponent, PanelComponent, LivetimingTableComponent, NoContentComponent, LivetimingControlsComponent, TranslateModule, RouterLink, MatIcon, BtnComponent]
 })
 export class LivetimingComponent implements OnInit, OnDestroy {
     private routeService = inject(RouteService);
@@ -43,6 +38,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
     private eventService = inject(EventService);
     private route = inject(ActivatedRoute);
     private userDataService = inject(UserDataService);
+    private liveStatusService = inject(LiveStatusService);
 
 
     liveTimingUpdateInterval: number = 3000;
@@ -54,6 +50,9 @@ export class LivetimingComponent implements OnInit, OnDestroy {
     meetingSubscription: Subscription;
     meetingIdSubscription: Subscription;
     followingSubscription: Subscription;
+    liveStatusSubscription?: Subscription;
+
+    liveStatus?: LiveStatusImpl;
 
     following: AthleteRelation[] = [];
 
@@ -125,6 +124,13 @@ export class LivetimingComponent implements OnInit, OnDestroy {
             }
         })
         this.meetingIdSubscription = this.routeService.currentMeetingId.subscribe(data => {
+            if (data !== this.meetingId) {
+                this.liveStatusSubscription?.unsubscribe();
+                this.liveStatus = undefined;
+                if (data) {
+                    this.liveStatusSubscription = this.liveStatusService.watch(data).subscribe(s => this.liveStatus = s);
+                }
+            }
             this.meetingId = data;
         })
         this.followingSubscription = this.userDataService.following.subscribe(data => {
@@ -164,6 +170,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
         this.meetingSubscription.unsubscribe();
         this.meetingIdSubscription.unsubscribe();
         this.followingSubscription.unsubscribe();
+        this.liveStatusSubscription?.unsubscribe();
         this.stopLiveCycle()
     }
 
@@ -178,12 +185,15 @@ export class LivetimingComponent implements OnInit, OnDestroy {
             if (this.liveSettingsData.isLive) {
                 this.startService.getCurrentStarts(this.meetingId).subscribe({
                     next: data => {
-                        this.processStarts(data)
-                        this.fetchingHeat.fetching = false;
+                        if (data && data.length > 0) {
+                            this.processStarts(data)
+                            this.fetchingHeat.fetching = false;
+                        } else {
+                            this.fetchFirstHeatStarts();
+                        }
                     },
-                    error: _ => {
-                        this.fetchingHeat.fetching = false;
-                    }
+                    // 404 before the first start
+                    error: _ => this.fetchFirstHeatStarts()
                 })
             } else {
                 this.startService.getStartsByMeetingAndEventAndHeat(this.meetingId, this.currentEvent, this.currentHeat).subscribe({
@@ -198,6 +208,43 @@ export class LivetimingComponent implements OnInit, OnDestroy {
                 this.fetchHeatAmount();
             }
         }
+    }
+
+    /**
+     * Before the first start there is no current heat (current starts answer 404 or are empty): show the meeting's
+     * first heat by start_estimation and its starts. The live status sends it as `next`; without a live status,
+     * current_next does the same. If neither is known, the last data stays.
+     */
+    fetchFirstHeatStarts() {
+        const meetingId = this.meetingId;
+        if (!meetingId) return;
+
+        const status = this.liveStatus?.meeting === meetingId ? this.liveStatus : undefined;
+        const heat$: Observable<Heat | undefined> = status
+            ? of(status.current ?? status.next)
+            : this.heatService.getCurrentAndNextHeat(meetingId).pipe(map(d => d.current ?? d.next));
+
+        heat$.pipe(
+            switchMap(heat => heat?.event && heat?.number
+                ? this.startService.getStartsByMeetingAndEventAndHeat(meetingId, heat.event, heat.number)
+                    .pipe(map(starts => ({heat, starts})))
+                : of({heat: undefined, starts: [] as Start[]}))
+        ).subscribe({
+            next: ({heat, starts}) => {
+                if (heat?.event && heat?.number) {
+                    this.currentEvent = heat.event;
+                    this.currentHeat = heat.number;
+                }
+                this.processStarts(starts ?? []);
+                if (heat && (!starts || starts.length === 0)) {
+                    this.heat = new HeatImpl(heat); // first heat without starts yet: still show it
+                }
+                this.fetchingHeat.fetching = false;
+            },
+            error: _ => {
+                this.fetchingHeat.fetching = false;
+            }
+        })
     }
 
     fetchHeatAmount() {
@@ -244,7 +291,6 @@ export class LivetimingComponent implements OnInit, OnDestroy {
         }
 
         if (this.liveSettingsData.isLive) { // in live mode, set to finished when finished_at is set
-            console.log(st[0].heat.getFinishedAt().getMilliseconds())
             this.heatFinished = (st.length > 0 && st[0].heat.getFinishedAt().getMilliseconds() > 0);
         }
 
@@ -256,7 +302,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
         if (st.length > this.lanes) {
             this.lanes = st.length;
         }
-        if (st[0].lane < this.firstLane) {
+        if (st.length > 0 && st[0].lane < this.firstLane) {
             this.firstLane = st[0].lane;
         }
 
@@ -340,7 +386,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
             if (this.meetingId) {
                 this.heatService.getEventHeatInfo(this.meetingId, this.currentEvent).subscribe(data => {
                     if (data)
-                        this.currentHeat = data.amount;
+                        this.currentHeat = data.amount ?? 0;
                     this.storeCurrentHeat();
                     this.fetchData()
                 })
@@ -379,13 +425,13 @@ export class LivetimingComponent implements OnInit, OnDestroy {
 
     nextEvent() {
         //console.log("current event: " + this.currentEvent);
-        if (this.event.next_event.number != undefined)
+        if (this.event.next_event.number) // absent (0) = no next event
             this.currentEvent = this.event.next_event.number;
         //console.log("switch event to: " + this.currentEvent);
     }
 
     prevEvent() {
-        if (this.event.prev_event.number != undefined)
+        if (this.event.prev_event.number) // absent (0) = no previous event
             this.currentEvent = this.event.prev_event.number;
     }
 

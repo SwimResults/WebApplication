@@ -1,10 +1,10 @@
 import { Component, Input, OnInit, inject } from '@angular/core';
-import {StorageFile} from "../../../../core/model/meeting/storage-file.model";
 import {TranslateService} from "@ngx-translate/core";
 import {fileTypes} from "../../../../core/constant/file-types.constant";
 import {FileIconComponent} from '../../../../shared/elements/file-icon/file-icon.component';
 import {BadgeComponent} from '../../../../shared/elements/badge/badge.component';
 import {MatIcon} from '@angular/material/icon';
+import {StorageFile} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-file-list-tile',
@@ -31,7 +31,7 @@ export class FileListTileComponent implements OnInit {
         if (this.file && this.file.name) {
             this.translateService.get("FILES.FILE_NAMES." + this.file.name.toUpperCase()).subscribe(results => {
                 if (results.includes("FILES.FILE_NAMES.")) {
-                    this.name = this.file.name;
+                    this.name = this.file.name ?? '';
                 } else {
                     this.name = results;
                 }
@@ -41,7 +41,7 @@ export class FileListTileComponent implements OnInit {
 
     clickDownload() {
         if (this.file.url) return;
-        this.file.downloads++;
+        this.file.downloads = (this.file.downloads ?? 0) + 1;
     }
 
     protected readonly fileTypes = fileTypes;

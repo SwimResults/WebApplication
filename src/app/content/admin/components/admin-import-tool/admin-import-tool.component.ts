@@ -1,9 +1,5 @@
 import { Component, Input, OnInit, inject } from '@angular/core';
-import {EventService, FileService} from "../../../../core/service/api";
-import {MeetingImpl} from "../../../../core/model/meeting/meeting.model";
-import {MeetingEvent} from "../../../../core/model/meeting/meeting-event.model";
 import {FormBuilder, FormGroup, ReactiveFormsModule} from "@angular/forms";
-import {ImportFileRequest, ImportFileService} from "../../../../core/service/api/import/import-file.service";
 import {MatDialog} from "@angular/material/dialog";
 import {AdminImportTextDialogComponent} from "./admin-import-text-dialog.component";
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
@@ -11,6 +7,7 @@ import {MatIcon} from '@angular/material/icon';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
 import {TranslateModule} from '@ngx-translate/core';
+import {EventService, FileService, MeetingImpl, MeetingEvent, ImportFileRequest, ImportFileService} from '@swimresults/angular';
 
 interface FileList {
     name: string,
@@ -81,7 +78,7 @@ export class AdminImportToolComponent implements OnInit {
         this.files = [];
         for (const event of this.events) {
             const file = {
-                url: this.fileService.getUrlFromMask(this.meeting.data.ftp_result_list_mask, event.number),
+                url: this.fileService.getUrlFromMask(this.meeting.data.ftp_result_list_mask ?? '', event.number ?? 0),
                 name: "WK " + event.number,
                 event: event,
                 exists: false
@@ -201,7 +198,7 @@ export class AdminImportToolComponent implements OnInit {
     toggleCurrentFileEventCertification() {
         if (this.currentFile && this.meetingId) {
             this.runningCertificationToggle = true;
-            this.eventService.updateEventCertification(this.meetingId, this.currentFile?.event.number).subscribe({
+            this.eventService.updateEventCertification(this.meetingId, this.currentFile.event.number ?? 0).subscribe({
                 next: (_ => {
                     this.runningCertificationToggle = false;
                     this.fetchEvents();
