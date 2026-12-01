@@ -251,6 +251,7 @@
     "START": {
         "EVENT_SHORT": "Závod",
         "LANE": "Dráha",
+        "OWN_STYLE_HINT": "Vlastní způsob: tento start plave jiným způsobem než disciplína (např. bodový závod).",
         "LANE_STAYS_EMPTY": "Dráha {{lane}} zůstane prázdná"
     },
     "TEAM": {

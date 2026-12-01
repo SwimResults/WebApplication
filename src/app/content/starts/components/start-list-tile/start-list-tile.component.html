@@ -29,16 +29,16 @@
                             {{ 'START.EVENT_SHORT' | translate }} {{ data.event }}
                         </span>
                     }
-                    @if (config.showStyle && event && event.style) {
+                    @if (config.showStyle && event && styleKey) {
                         <span
                             class="style link {{config && config.widgetSize ? 'style-widget' : ''}}"
                             [routerLink]="'/m/' + data.meeting + '/event/' + data.event + '/'"
                         >
                             {{ event.relay_distance ? event.relay_distance : event.distance }}
-                            m {{ 'COMMON.STYLE.' + event.style.name + '.NAME' | translate }}
+                            m {{ 'COMMON.STYLE.' + styleKey + '.NAME' | translate }}
                         </span>
                     }
-                    @if (config.showStyle && (!event || !event.style)) {
+                    @if (config.showStyle && (!event || !styleKey)) {
                         <span class="style"></span>
                     }
                     @if (config.showMeeting && meeting) {
@@ -131,6 +131,10 @@
                                 <mat-icon>clock</mat-icon>
                             </button>
                         }
+                    }
+                    <!-- own line below the athlete (see .own-style), so the time columns stay aligned -->
+                    @if (config.showAthlete && data.style && !config.showStyle) {
+                        <span class="own-style" [title]="'START.OWN_STYLE_HINT' | translate">{{ 'COMMON.STYLE.' + data.style + '.NAME' | translate }}</span>
                     }
                 }
                 @if (data.emptyLane) {
