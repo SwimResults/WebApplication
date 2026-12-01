@@ -75,6 +75,11 @@ export class StartListTileComponent implements OnInit {
         }
     }
 
+    /** The style the start swims: its own style (e.g. points races), else the event's. */
+    get styleKey(): string {
+        return this.data?.style || this.event?.style?.name || '';
+    }
+
     getIcon(): string {
         if (!this.data.certified) return "water";
         if (this.data.rank) return "leaderboard";

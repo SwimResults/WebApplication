@@ -195,6 +195,7 @@
     "START": {
         "LANE": "Lane",
         "EVENT_SHORT": "Evt.",
+        "OWN_STYLE_HINT": "Own stroke: this start swims a different stroke than the event (e.g. a points race).",
         "LANE_STAYS_EMPTY": "Lane {{lane}} stays empty"
     },
     "ATHLETE": {
