@@ -175,7 +175,8 @@ export class EventViewComponent implements OnInit, OnDestroy {
                     next: (data => {
                         this.resultStarts = [];
                         for (const age of data) {
-                            if (age.starts) {
+                            // ranked: the server sends the starts of the imported ranking, sorted, with their place
+                            if (age.starts && !age.ranked) {
                                 age.starts = age.starts.sort((a, b) => {
                                     const aS = new StartImpl(a);
                                     const bS = new StartImpl(b);
@@ -188,9 +189,7 @@ export class EventViewComponent implements OnInit, OnDestroy {
                                     return aS.getResultMilliseconds() - bS.getResultMilliseconds();
                                 })
 
-                                // TODO: reassign ranks for all age groups, not working because of starters being not in the ranking:
-                                // https://bsv-sws.de/images/ergebnisdienst/bm2025/proto_wk002.pdf
-                                // Assign ranks
+                                // no imported ranking (e.g. PDF import): places from the times within the birth years
                                 let currentRank = 1;
                                 let lastTime: number | null = null;
                                 let skippedRanks = 0;
