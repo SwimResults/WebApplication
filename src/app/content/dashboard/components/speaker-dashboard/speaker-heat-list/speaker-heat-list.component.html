@@ -24,7 +24,7 @@
                         <mat-checkbox
                             [checked]="announced().has(h.key)"
                             (change)="toggleAnnounced.emit(h.key)"
-                            [attr.aria-label]="'SPEAKER.MARK_ANNOUNCED_LABEL' | translate: {event: h.heat.event, heat: h.heat.number}"
+                            [aria-label]="'SPEAKER.MARK_ANNOUNCED_LABEL' | translate: {event: h.heat.event, heat: h.heat.number}"
                         ></mat-checkbox>
                         <button type="button" class="heat-row-select" (click)="selectHeat.emit(h.key)"
                                 [attr.aria-current]="h.key === selectedKey() ? 'true' : null">
