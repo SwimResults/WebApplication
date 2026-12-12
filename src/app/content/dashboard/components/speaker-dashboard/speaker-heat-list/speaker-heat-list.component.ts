@@ -33,13 +33,20 @@ export class SpeakerHeatListComponent {
     readonly resetAnnounced = output<void>();
 
     private scrollContainer = viewChild<ElementRef<HTMLElement>>('scrollContainer');
+    /** the current heat the list last scrolled to; refreshed data does not scroll again */
+    private scrolledTo?: string;
 
     constructor() {
-        // keep the current heat in view as the meeting goes on
+        // scroll to the current heat when it changes (or its row first appears), not on every data refresh, so a
+        // speaker browsing the list stays where they are
         effect(() => {
             const key = this.currentKey();
             this.groups();
-            if (key) afterNextRender(() => this.scrollTo(key), {injector: this.injector});
+            if (key && key !== this.scrolledTo) {
+                afterNextRender(() => {
+                    if (this.scrollTo(key)) this.scrolledTo = key;
+                }, {injector: this.injector});
+            }
         });
     }
 
@@ -47,12 +54,14 @@ export class SpeakerHeatListComponent {
         return group.heats.filter(h => this.announced().has(h.key)).length;
     }
 
-    private scrollTo(key: string) {
+    /** false if the row is not there (yet) */
+    private scrollTo(key: string): boolean {
         const container = this.scrollContainer()?.nativeElement;
         const row = container?.querySelector<HTMLElement>(`[data-key="${key}"]`);
-        if (!container || !row) return;
+        if (!container || !row) return false;
         // only the list scrolls, not the page; below the sticky event header, keep the heat before it in view
         const head = row.parentElement?.querySelector<HTMLElement>('.heat-group-head')?.offsetHeight ?? 0;
         container.scrollTo({top: Math.max(row.offsetTop - head - row.offsetHeight - 4, 0), behavior: 'smooth'});
+        return true;
     }
 }

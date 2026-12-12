@@ -12,7 +12,7 @@
             class="speaker-announce"
             [cardTitle]="'SPEAKER.ANNOUNCE_HEAT' | translate"
             [heat]="announce()"
-            [emptyText]="(loadingHeats() ? 'SPEAKER.LOADING' : 'SPEAKER.NOTHING_TO_ANNOUNCE') | translate"
+            [emptyText]="(loadingHeats() ? 'SPEAKER.LOADING' : heatsFailed() ? 'SPEAKER.LOAD_ERROR' : 'SPEAKER.NOTHING_TO_ANNOUNCE') | translate"
         >
             <div class="current-heat" cardAside>
                 <span class="current-heat-label">
@@ -66,8 +66,12 @@
             }
             <div class="announce-starts">
                 <sr-start-list [starts]="starts()" [config]="startListConfig" [fetching]="fetchingStarts()"></sr-start-list>
-                @if (!fetchingStarts().fetching && starts().length === 0) {
-                    <sr-no-content>{{ 'SPEAKER.NO_STARTS' | translate }}</sr-no-content>
+                @if (!fetchingStarts().fetching) {
+                    @if (startsFailed()) {
+                        <sr-no-content>{{ 'SPEAKER.LOAD_ERROR' | translate }}</sr-no-content>
+                    } @else if (starts().length === 0) {
+                        <sr-no-content>{{ 'SPEAKER.NO_STARTS' | translate }}</sr-no-content>
+                    }
                 }
             </div>
         </sr-speaker-heat-card>

@@ -77,11 +77,15 @@ export class SpeakerDashboardComponent {
     private readonly heatData = signal<HeatImpl[]>([]);
     private readonly events = signal<ReadonlyMap<number, MeetingEvent>>(new Map());
     readonly loadingHeats = signal(true);
+    /** the last heat request failed; the periodic refresh retries */
+    readonly heatsFailed = signal(false);
     /** heat picked by the speaker; without one, the next heat to announce is chosen automatically */
     readonly pickedKey = signal<string | undefined>(undefined);
     readonly starts = signal<Start[]>([]);
     /** key of the heat the starts belong to */
     private readonly startsKey = signal<string | undefined>(undefined);
+    /** the last start list request failed */
+    readonly startsFailed = signal(false);
 
     readonly announced = this.announcedService.announced;
 
@@ -150,12 +154,17 @@ export class SpeakerDashboardComponent {
                 timer(0, SpeakerDashboardComponent.HEATS_REFRESH_INTERVAL),
                 currentKey$,
             ).pipe(
-                switchMap(() => this.heatService.getHeatsByMeeting(id).pipe(catchError(() => EMPTY))),
+                switchMap(() => this.heatService.getHeatsByMeeting(id).pipe(catchError(() => {
+                    this.loadingHeats.set(false);
+                    this.heatsFailed.set(true);
+                    return EMPTY;
+                }))),
             )),
             takeUntilDestroyed(),
         ).subscribe(heats => {
             this.heatData.set((heats ?? []).map(h => new HeatImpl(h)));
             this.loadingHeats.set(false);
+            this.heatsFailed.set(false);
         });
 
         // start list of the heat to announce; refreshed with the heats, as the line-up may change
@@ -164,16 +173,19 @@ export class SpeakerDashboardComponent {
             return h ? {meeting: this.meetingId(), key: h.key, event: h.heat.event, heat: h.heat.number, data: this.heatData()} : undefined;
         })).pipe(
             switchMap(a => {
-                if (!a?.meeting) return of({key: undefined, starts: [] as Start[]});
+                if (!a?.meeting) return of({key: undefined, starts: [] as Start[] | undefined});
                 return this.startService.getStartsByMeetingAndEventAndHeat(a.meeting, a.event, a.heat).pipe(
-                    map(starts => [...(starts ?? [])].sort((x, y) => (x.lane ?? 0) - (y.lane ?? 0))),
-                    catchError(() => of([] as Start[])),
+                    map(starts => [...(starts ?? [])].sort((x, y) => (x.lane ?? 0) - (y.lane ?? 0)) as Start[] | undefined),
+                    catchError(() => of(undefined)),
                     map(starts => ({key: a.key as string | undefined, starts})),
                 );
             }),
             takeUntilDestroyed(),
         ).subscribe(({key, starts}) => {
-            this.starts.set(starts);
+            // a failed request keeps the starts shown for the same heat
+            if (starts) this.starts.set(starts);
+            else if (key !== this.startsKey()) this.starts.set([]);
+            this.startsFailed.set(!starts);
             this.startsKey.set(key);
         });
     }
