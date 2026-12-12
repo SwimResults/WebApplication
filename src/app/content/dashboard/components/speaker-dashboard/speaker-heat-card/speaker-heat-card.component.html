@@ -1,0 +1,29 @@
+<sr-panel [panelTitle]="cardTitle()">
+    <div class="speaker-heat-head">
+        @if (heat(); as h) {
+            <div class="speaker-heat-number">
+                <span class="number-label">{{ 'COMMON.EVENT.SINGULAR' | translate }}</span>
+                <span class="number-value">{{ h.heat.event }}</span>
+            </div>
+            <div class="speaker-heat-number">
+                <span class="number-label">{{ 'COMMON.HEAT.SINGULAR' | translate }}</span>
+                <span class="number-value">{{ h.heat.number }}<span class="number-amount">/{{ h.heatAmount }}</span></span>
+            </div>
+        } @else {
+            <p class="speaker-heat-empty">{{ emptyText() }}</p>
+        }
+        <ng-content select="[cardAside]"></ng-content>
+    </div>
+    @if (heat(); as h) {
+        @if (h.event; as e) {
+            <div class="speaker-heat-event">
+                {{ e.relay_distance ? e.relay_distance : e.distance }}m {{ 'COMMON.STYLE.' + e.style.name + '.NAME' | translate }} {{ e.name_extension }} {{ 'COMMON.GENDER.' + e.gender + '.NAME' | translate }}
+            </div>
+        }
+        <div class="speaker-heat-times">
+            <mat-icon>schedule</mat-icon>
+            <sr-heat-times [heat]="h.heat" orientation="horizontal"></sr-heat-times>
+        </div>
+        <ng-content></ng-content>
+    }
+</sr-panel>

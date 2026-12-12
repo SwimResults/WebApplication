@@ -313,6 +313,33 @@
         "UPDATED_AT": "Aktualisiert {{time}} Uhr",
         "WARNINGS": "Hinweise zur Veranstaltung"
     },
+    "SPEAKER": {
+        "TITLE": "Sprecher-Ansicht",
+        "CURRENT_HEAT": "Aktueller Lauf",
+        "ANNOUNCE_HEAT": "Als Nächstes ansagen",
+        "HEATS": "Läufe",
+        "LIVETIMING": "Livetiming",
+        "ANNOUNCED_COUNT": "{{count}}/{{total}} angesagt",
+        "MARK_ANNOUNCED": "Als angesagt markieren",
+        "MARK_ANNOUNCED_LABEL": "Wettkampf {{event}}, Lauf {{heat}} angesagt",
+        "ANNOUNCED": "Angesagt",
+        "PREV_HEAT": "Vorheriger Lauf",
+        "NEXT_HEAT": "Nächster Lauf",
+        "AUTO_HINT": "Automatisch gewählt: der erste nicht angesagte Lauf nach dem aktuellen.",
+        "PICKED_HINT": "Von dir ausgewählt.",
+        "PICK_AUTOMATICALLY": "Automatisch wählen",
+        "BADGE_CURRENT": "Live",
+        "BADGE_FINISHED": "Beendet",
+        "MARK_FINISHED_ANNOUNCED": "Beendete Läufe als angesagt markieren ({{count}})",
+        "RESET_ANNOUNCED": "Markierungen zurücksetzen",
+        "RESET_ANNOUNCED_CONFIRM": "Alle Markierungen \"angesagt\" dieser Veranstaltung zurücksetzen?",
+        "NO_CURRENT_HEAT": "Aktuell läuft kein Lauf.",
+        "NOTHING_TO_ANNOUNCE": "Alle folgenden Läufe sind angesagt.",
+        "LOADING": "Läufe werden geladen …",
+        "NO_HEATS": "Für diese Veranstaltung gibt es noch keine Läufe.",
+        "NO_STARTS": "Für diesen Lauf gibt es keine Starts.",
+        "NO_MEETING": "Wähle eine Veranstaltung aus, um die Sprecher-Ansicht zu nutzen."
+    },
     "AUTH": {
         "LOGOUT": {
             "TITLE": "Abmelden",
