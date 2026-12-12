@@ -1,5 +1,90 @@
+@use "/src/colors";
+
 .widget-containers {
     display: grid;
     grid-gap: 0 10px;
-    grid-template-columns: repeat(auto-fill,minmax(314px,1fr));
+    grid-template-columns: repeat(auto-fill, minmax(314px, 1fr));
+}
+
+// phones: one column; tablets: heats on the right; wide screens: current, announcement and heats side by side
+.speaker-grid {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "current"
+        "announce"
+        "heats"
+        "live";
+    align-items: start;
+
+    @media (min-width: 900px) {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+        grid-template-areas:
+            "current heats"
+            "announce heats"
+            "live heats";
+    }
+
+    @media (min-width: 1400px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(320px, 400px);
+        grid-template-areas:
+            "current announce heats"
+            "live announce heats";
+    }
+}
+
+.speaker-current {
+    grid-area: current;
+}
+
+.speaker-announce {
+    grid-area: announce;
+}
+
+.speaker-heats {
+    grid-area: heats;
+
+    @media (min-width: 900px) {
+        position: sticky;
+        top: 12px;
+    }
+}
+
+.speaker-live {
+    grid-area: live;
+
+    h2 {
+        margin-top: 0;
+    }
+}
+
+.announce-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.announce-hint {
+    color: colors.$color-text-gray;
+    font-size: 0.9em;
+    margin: 8px 0 0;
+
+    sr-btn {
+        display: inline-block;
+        vertical-align: middle;
+    }
+}
+
+.announce-warning {
+    display: flex;
+    gap: 6px;
+    color: colors.$color-warning;
+    margin: 12px 0 0;
+}
+
+.announce-starts {
+    margin-top: 16px;
 }

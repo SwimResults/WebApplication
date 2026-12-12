@@ -309,6 +309,32 @@
         "UPDATED_AT": "Updated {{time}}",
         "WARNINGS": "Notices for this competition"
     },
+    "SPEAKER": {
+        "TITLE": "Speaker view",
+        "CURRENT_HEAT": "Current heat",
+        "ANNOUNCE_HEAT": "Announce next",
+        "HEATS": "Heats",
+        "LIVETIMING": "Live timing",
+        "ANNOUNCED_COUNT": "{{count}}/{{total}} announced",
+        "MARK_ANNOUNCED": "Mark as announced",
+        "MARK_ANNOUNCED_LABEL": "Event {{event}}, heat {{heat}} announced",
+        "ANNOUNCED": "Announced",
+        "PREV_HEAT": "Previous heat",
+        "NEXT_HEAT": "Next heat",
+        "AUTO_HINT": "Chosen automatically: the first heat after the current one not yet announced.",
+        "PICKED_HINT": "Picked by you.",
+        "PICK_AUTOMATICALLY": "Choose automatically",
+        "BADGE_CURRENT": "Live",
+        "BADGE_FINISHED": "Finished",
+        "RESET_ANNOUNCED": "Reset marks",
+        "RESET_ANNOUNCED_CONFIRM": "Reset all \"announced\" marks of this meeting?",
+        "NO_CURRENT_HEAT": "No heat is running right now.",
+        "NOTHING_TO_ANNOUNCE": "All following heats have been announced.",
+        "LOADING": "Loading heats …",
+        "NO_HEATS": "There are no heats for this meeting yet.",
+        "NO_STARTS": "There are no starts in this heat.",
+        "NO_MEETING": "Choose a meeting to use the speaker view."
+    },
     "AUTH": {
         "LOGOUT": {
             "TITLE": "Logout",

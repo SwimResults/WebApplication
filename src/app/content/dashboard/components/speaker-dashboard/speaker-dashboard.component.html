@@ -1,9 +1,83 @@
-<h1>Sprecher-Ansicht</h1>
+<h1>{{ 'SPEAKER.TITLE' | translate }}</h1>
 
 <div class="widget-containers">
-    @for (widgets of widgetContainers; track widgets) {
+    @for (widgets of widgetContainers; track widgets.order_position) {
         <sr-widget-container [container]="widgets"></sr-widget-container>
     }
 </div>
-<br><br>
-<sr-livetiming></sr-livetiming>
+
+@if (meetingId()) {
+    <div class="speaker-grid">
+        <sr-speaker-heat-card
+            class="speaker-current"
+            [cardTitle]="'SPEAKER.CURRENT_HEAT' | translate"
+            [heat]="current()"
+            [live]="true"
+            [emptyText]="'SPEAKER.NO_CURRENT_HEAT' | translate"
+        ></sr-speaker-heat-card>
+
+        <sr-speaker-heat-card
+            class="speaker-announce"
+            [cardTitle]="'SPEAKER.ANNOUNCE_HEAT' | translate"
+            [heat]="announce()"
+            [emptyText]="(loadingHeats() ? 'SPEAKER.LOADING' : 'SPEAKER.NOTHING_TO_ANNOUNCE') | translate"
+        >
+            <div class="announce-actions">
+                <sr-icon-btn (btnClick)="pickRelative(-1)" [active]="announceIndex() > 0"
+                             [attr.title]="'SPEAKER.PREV_HEAT' | translate">
+                    <mat-icon>navigate_before</mat-icon>
+                </sr-icon-btn>
+                <sr-btn (btnClick)="toggleAnnounceHeat()" [layout]="announceIsAnnounced() ? 'no-background' : 'normal'">
+                    @if (announceIsAnnounced()) {
+                        <mat-icon>check_circle</mat-icon> <span>{{ 'SPEAKER.ANNOUNCED' | translate }}</span>
+                    } @else {
+                        <mat-icon>campaign</mat-icon> <span>{{ 'SPEAKER.MARK_ANNOUNCED' | translate }}</span>
+                    }
+                </sr-btn>
+                <sr-icon-btn (btnClick)="pickRelative(1)" [active]="announceIndex() >= 0 && announceIndex() < heats().length - 1"
+                             [attr.title]="'SPEAKER.NEXT_HEAT' | translate">
+                    <mat-icon>navigate_next</mat-icon>
+                </sr-icon-btn>
+            </div>
+            <p class="announce-hint">
+                @if (picked()) {
+                    {{ 'SPEAKER.PICKED_HINT' | translate }}
+                    <sr-btn layout="no-background" (btnClick)="pickAutomatically()">
+                        <mat-icon>autorenew</mat-icon> <span>{{ 'SPEAKER.PICK_AUTOMATICALLY' | translate }}</span>
+                    </sr-btn>
+                } @else {
+                    {{ 'SPEAKER.AUTO_HINT' | translate }}
+                }
+            </p>
+            @if (announce()?.heat?.is_pre_list) {
+                <p class="announce-warning"><mat-icon>warning</mat-icon> <span>{{ 'LIVE.PRE_LIST_WARNING' | translate }}</span></p>
+            }
+            <div class="announce-starts">
+                <sr-start-list [starts]="starts()" [config]="startListConfig" [fetching]="fetchingStarts()"></sr-start-list>
+                @if (!fetchingStarts().fetching && starts().length === 0) {
+                    <sr-no-content>{{ 'SPEAKER.NO_STARTS' | translate }}</sr-no-content>
+                }
+            </div>
+        </sr-speaker-heat-card>
+
+        <sr-speaker-heat-list
+            class="speaker-heats"
+            [listTitle]="'SPEAKER.HEATS' | translate"
+            [listSubtitle]="'SPEAKER.ANNOUNCED_COUNT' | translate: {count: announcedCount(), total: heats().length}"
+            [groups]="groups()"
+            [announced]="announced()"
+            [currentKey]="currentKey()"
+            [selectedKey]="announce()?.key"
+            (selectHeat)="pick($event)"
+            (toggleAnnounced)="toggleAnnounced($event)"
+            (resetAnnounced)="resetAnnounced()"
+        ></sr-speaker-heat-list>
+
+        <section class="speaker-live">
+            <h2>{{ 'SPEAKER.LIVETIMING' | translate }}</h2>
+            <sr-livetiming></sr-livetiming>
+        </section>
+    </div>
+} @else {
+    <sr-no-content>{{ 'SPEAKER.NO_MEETING' | translate }}</sr-no-content>
+}

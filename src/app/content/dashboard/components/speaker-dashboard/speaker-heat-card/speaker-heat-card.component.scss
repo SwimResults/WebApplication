@@ -1,0 +1,89 @@
+@use "/src/colors";
+
+:host {
+    display: block;
+}
+
+sr-panel {
+    display: block;
+}
+
+.speaker-heat-head {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.speaker-heat-number {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.number-label {
+    color: colors.$color-text-gray;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.number-value {
+    color: colors.$color-sr-first;
+    font-size: 44px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.number-amount {
+    color: colors.$color-text-gray;
+    font-size: 24px;
+}
+
+.speaker-heat-event {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.speaker-heat-times {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: colors.$color-text-gray;
+
+    .mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.speaker-heat-empty {
+    color: colors.$color-text-gray;
+    margin: 0;
+}
+
+.live-indicator {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: colors.$color-red;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-indicator {
+        animation: none;
+    }
+}

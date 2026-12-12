@@ -1,0 +1,55 @@
+<sr-panel [panelTitle]="listTitle()" [panelSubtitle]="listSubtitle()">
+    <div class="heat-list" #scrollContainer>
+        @for (group of groups(); track group.key) {
+            <div class="heat-group">
+                <div class="heat-group-head">
+                    <sr-icon-panel [textContent]="group.eventNumber + ''"></sr-icon-panel>
+                    <span class="heat-group-title">
+                        @if (group.event; as e) {
+                            {{ e.relay_distance ? e.relay_distance : e.distance }}m {{ 'COMMON.STYLE.' + e.style.name + '.NAME' | translate }} {{ e.name_extension }} {{ 'COMMON.GENDER.' + e.gender + '.NAME' | translate }}
+                        } @else {
+                            {{ 'COMMON.EVENT.SINGULAR' | translate }} {{ group.eventNumber }}
+                        }
+                    </span>
+                    <span class="heat-group-count">{{ groupAnnounced(group) }}/{{ group.heats.length }}</span>
+                </div>
+                @for (h of group.heats; track h.key) {
+                    <div
+                        class="heat-row"
+                        [attr.data-key]="h.key"
+                        [class.heat-row-current]="h.key === currentKey()"
+                        [class.heat-row-selected]="h.key === selectedKey()"
+                        [class.heat-row-done]="h.finished || announced().has(h.key)"
+                    >
+                        <mat-checkbox
+                            [checked]="announced().has(h.key)"
+                            (change)="toggleAnnounced.emit(h.key)"
+                            [attr.aria-label]="'SPEAKER.MARK_ANNOUNCED_LABEL' | translate: {event: h.heat.event, heat: h.heat.number}"
+                        ></mat-checkbox>
+                        <button type="button" class="heat-row-select" (click)="selectHeat.emit(h.key)"
+                                [attr.aria-current]="h.key === selectedKey() ? 'true' : null">
+                            <span class="heat-row-name">{{ 'COMMON.HEAT.SINGULAR' | translate }} {{ h.heat.number }}/{{ h.heatAmount }}</span>
+                            <sr-heat-times [heat]="h.heat" orientation="horizontal"></sr-heat-times>
+                            <span class="heat-row-state">
+                                @if (h.key === currentKey()) {
+                                    <span class="heat-badge heat-badge-live">{{ 'SPEAKER.BADGE_CURRENT' | translate }}</span>
+                                } @else if (h.finished) {
+                                    <mat-icon [attr.aria-label]="'SPEAKER.BADGE_FINISHED' | translate">flag</mat-icon>
+                                }
+                            </span>
+                        </button>
+                    </div>
+                }
+            </div>
+        } @empty {
+            <p class="heat-list-empty">{{ 'SPEAKER.NO_HEATS' | translate }}</p>
+        }
+    </div>
+    @if (announced().size > 0) {
+        <div class="heat-list-footer">
+            <sr-btn layout="no-background" (btnClick)="resetAnnounced.emit()">
+                <mat-icon>restart_alt</mat-icon> <span>{{ 'SPEAKER.RESET_ANNOUNCED' | translate }}</span>
+            </sr-btn>
+        </div>
+    }
+</sr-panel>
