@@ -49,6 +49,13 @@ export class SpeakerAnnouncedService {
         this.set(key, !this.isAnnounced(key));
     }
 
+    /** marks several heats as announced at once */
+    addAll(keys: Iterable<string>) {
+        const next = new Set(this.keys());
+        for (const key of keys) next.add(key);
+        if (next.size !== this.keys().size) this.save(next);
+    }
+
     clear() {
         this.save(new Set());
     }

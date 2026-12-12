@@ -28,7 +28,15 @@ describe('SpeakerAnnouncedService', () => {
         expect(localStorage.getItem(storageKey)).toBeNull();
     });
 
-    it('ignores broken storage content', () => {
+    it('marks several heats at once', () => {
+        service.use('TEST1');
+        service.set('1-1', true);
+        service.addAll(['1-1', '1-2', '2-1']);
+        expect([...service.announced()].sort()).toEqual(['1-1', '1-2', '2-1']);
+        expect(JSON.parse(localStorage.getItem(storageKey)!).length).toBe(3);
+    });
+
+        it('ignores broken storage content', () => {
         localStorage.setItem(storageKey, '{not json');
         service.use('TEST1');
         expect(service.announced().size).toBe(0);

@@ -84,6 +84,8 @@ export class SpeakerDashboardComponent {
     private readonly startsKey = signal<string | undefined>(undefined);
 
     readonly announced = this.announcedService.announced;
+    /** finished heats already marked as announced in this view; unticking one of them sticks */
+    private autoMarked = new Set<string>();
 
     readonly heats = computed(() => buildSpeakerHeats(this.heatData(), this.events()));
     readonly groups = computed(() => groupSpeakerHeats(this.heats()));
@@ -124,6 +126,7 @@ export class SpeakerDashboardComponent {
             this.meetingId.set(id);
             this.announcedService.use(id);
             this.pickedKey.set(undefined);
+            this.autoMarked = new Set();
             this.status.set(undefined);
             this.heatData.set([]);
             this.events.set(new Map());
@@ -154,6 +157,7 @@ export class SpeakerDashboardComponent {
         ).subscribe(heats => {
             this.heatData.set((heats ?? []).map(h => new HeatImpl(h)));
             this.loadingHeats.set(false);
+            this.markFinishedAnnounced();
         });
 
         // start list of the heat to announce; refreshed with the heats, as the line-up may change
@@ -210,7 +214,14 @@ export class SpeakerDashboardComponent {
         }
     }
 
-    private heatByKey(key: string | undefined, fallback?: HeatImpl): SpeakerHeat | undefined {
+    /** a finished heat has been announced: tick it once, so the speaker can still untick it */
+    private markFinishedAnnounced() {
+        const keys = this.heats().filter(h => h.finished && !this.autoMarked.has(h.key)).map(h => h.key);
+        keys.forEach(k => this.autoMarked.add(k));
+        this.announcedService.addAll(keys);
+    }
+
+        private heatByKey(key: string | undefined, fallback?: HeatImpl): SpeakerHeat | undefined {
         if (!key) return undefined;
         const found = this.heats().find(h => h.key === key);
         if (found || !fallback) return found;
