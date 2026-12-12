@@ -326,6 +326,7 @@
         "PICK_AUTOMATICALLY": "Choose automatically",
         "BADGE_CURRENT": "Live",
         "BADGE_FINISHED": "Finished",
+        "MARK_FINISHED_ANNOUNCED": "Mark finished heats as announced ({{count}})",
         "RESET_ANNOUNCED": "Reset marks",
         "RESET_ANNOUNCED_CONFIRM": "Reset all \"announced\" marks of this meeting?",
         "NO_CURRENT_HEAT": "No heat is running right now.",

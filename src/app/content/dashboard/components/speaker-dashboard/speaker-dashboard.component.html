@@ -82,6 +82,8 @@
             [selectedKey]="announce()?.key"
             (selectHeat)="pick($event)"
             (toggleAnnounced)="toggleAnnounced($event)"
+            [finishedUnannounced]="finishedUnannounced().length"
+            (markFinishedAnnounced)="markFinishedAnnounced()"
             (resetAnnounced)="resetAnnounced()"
         ></sr-speaker-heat-list>
 

@@ -24,9 +24,12 @@ export class SpeakerHeatListComponent {
     readonly selectedKey = input<string>();
     readonly listTitle = input.required<string>();
     readonly listSubtitle = input<string>();
+    /** finished heats not ticked yet */
+    readonly finishedUnannounced = input(0);
 
     readonly selectHeat = output<string>();
     readonly toggleAnnounced = output<string>();
+    readonly markFinishedAnnounced = output<void>();
     readonly resetAnnounced = output<void>();
 
     private scrollContainer = viewChild<ElementRef<HTMLElement>>('scrollContainer');

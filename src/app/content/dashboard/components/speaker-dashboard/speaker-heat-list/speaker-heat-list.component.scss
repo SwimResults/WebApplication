@@ -1,7 +1,20 @@
 @use "/src/colors";
+@use "@angular/material" as mat;
 
 :host {
     display: block;
+
+    // the app's blue instead of the theme's pink accent
+    @include mat.checkbox-overrides((
+        selected-icon-color: colors.$color-sr-first,
+        selected-hover-icon-color: colors.$color-sr-first,
+        selected-focus-icon-color: colors.$color-sr-first,
+        selected-pressed-icon-color: colors.$color-sr-first,
+        selected-hover-state-layer-color: colors.$color-sr-first,
+        selected-focus-state-layer-color: colors.$color-sr-first,
+        selected-pressed-state-layer-color: colors.$color-sr-first,
+        unselected-pressed-state-layer-color: colors.$color-sr-first,
+    ));
 }
 
 sr-panel {
@@ -125,5 +138,8 @@ sr-heat-times {
 
 .heat-list-footer {
     margin-top: 8px;
-    text-align: right;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
 }

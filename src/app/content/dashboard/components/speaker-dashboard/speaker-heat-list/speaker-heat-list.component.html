@@ -45,11 +45,18 @@
             <p class="heat-list-empty">{{ 'SPEAKER.NO_HEATS' | translate }}</p>
         }
     </div>
-    @if (announced().size > 0) {
+    @if (finishedUnannounced() > 0 || announced().size > 0) {
         <div class="heat-list-footer">
-            <sr-btn layout="no-background" (btnClick)="resetAnnounced.emit()">
-                <mat-icon>restart_alt</mat-icon> <span>{{ 'SPEAKER.RESET_ANNOUNCED' | translate }}</span>
-            </sr-btn>
+            @if (finishedUnannounced() > 0) {
+                <sr-btn layout="no-background" (btnClick)="markFinishedAnnounced.emit()">
+                    <mat-icon>done_all</mat-icon> <span>{{ 'SPEAKER.MARK_FINISHED_ANNOUNCED' | translate: {count: finishedUnannounced()} }}</span>
+                </sr-btn>
+            }
+            @if (announced().size > 0) {
+                <sr-btn layout="no-background" (btnClick)="resetAnnounced.emit()">
+                    <mat-icon>restart_alt</mat-icon> <span>{{ 'SPEAKER.RESET_ANNOUNCED' | translate }}</span>
+                </sr-btn>
+            }
         </div>
     }
 </sr-panel>

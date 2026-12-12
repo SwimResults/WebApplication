@@ -330,6 +330,7 @@
         "PICK_AUTOMATICALLY": "Automatisch wählen",
         "BADGE_CURRENT": "Live",
         "BADGE_FINISHED": "Beendet",
+        "MARK_FINISHED_ANNOUNCED": "Beendete Läufe als angesagt markieren ({{count}})",
         "RESET_ANNOUNCED": "Markierungen zurücksetzen",
         "RESET_ANNOUNCED_CONFIRM": "Alle Markierungen \"angesagt\" dieser Veranstaltung zurücksetzen?",
         "NO_CURRENT_HEAT": "Aktuell läuft kein Lauf.",
