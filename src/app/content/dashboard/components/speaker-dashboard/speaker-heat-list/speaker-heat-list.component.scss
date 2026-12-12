@@ -1,0 +1,145 @@
+@use "/src/colors";
+@use "@angular/material" as mat;
+
+:host {
+    display: block;
+
+    // the app's blue instead of the theme's pink accent
+    @include mat.checkbox-overrides((
+        selected-icon-color: colors.$color-sr-first,
+        selected-hover-icon-color: colors.$color-sr-first,
+        selected-focus-icon-color: colors.$color-sr-first,
+        selected-pressed-icon-color: colors.$color-sr-first,
+        selected-hover-state-layer-color: colors.$color-sr-first,
+        selected-focus-state-layer-color: colors.$color-sr-first,
+        selected-pressed-state-layer-color: colors.$color-sr-first,
+        unselected-pressed-state-layer-color: colors.$color-sr-first,
+    ));
+}
+
+sr-panel {
+    display: block;
+}
+
+.heat-list {
+    position: relative; // offsetTop of the rows is relative to the list
+    max-height: 70vh;
+    overflow-y: auto;
+    margin: -4px -8px 0;
+    padding: 0 8px;
+}
+
+.heat-group + .heat-group {
+    margin-top: 12px;
+}
+
+.heat-group-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 14px; // the event number's 10px plus the padding
+    background-color: colors.$color-bg-contrast;
+    box-shadow: 0 0 20px -16px colors.$color-shadow-second;
+}
+
+.heat-group-title {
+    flex: 1;
+    font-weight: 700;
+}
+
+.heat-group-count {
+    color: colors.$color-text-gray;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+}
+
+.heat-row {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    border-left: 4px solid transparent;
+
+    &.heat-row-done .heat-row-name {
+        color: colors.$color-text-gray;
+    }
+
+    &.heat-row-current {
+        border-left-color: colors.$color-red;
+    }
+
+    &.heat-row-selected {
+        background-color: rgba(colors.$color-sr-second, 0.12);
+        border-left-color: colors.$color-sr-second;
+    }
+}
+
+.heat-row-select {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 8px 0 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover .heat-row-name {
+        color: colors.$color-sr-second;
+    }
+
+    &:focus-visible {
+        outline: 2px solid colors.$color-sr-second;
+        border-radius: 6px;
+    }
+}
+
+.heat-row-name {
+    min-width: 80px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+sr-heat-times {
+    color: colors.$color-text-gray;
+    font-variant-numeric: tabular-nums;
+}
+
+.heat-row-state {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    color: colors.$color-text-gray;
+}
+
+.heat-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: white;
+
+    &.heat-badge-live {
+        background-color: colors.$color-red;
+    }
+}
+
+.heat-list-empty {
+    color: colors.$color-text-gray;
+    margin: 0;
+}
+
+.heat-list-footer {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
