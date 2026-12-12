@@ -6,32 +6,25 @@
     grid-template-columns: repeat(auto-fill, minmax(314px, 1fr));
 }
 
-// phones: one column; tablets: heats on the right; wide screens: current, announcement and heats side by side
+// heat to announce and heat list side by side (one column on phones); the current heat and its livetiming below
 .speaker-grid {
     display: grid;
     gap: 24px;
     margin-top: 24px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-        "current"
         "announce"
         "heats"
+        "current"
         "live";
     align-items: start;
 
     @media (min-width: 900px) {
-        grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+        grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
         grid-template-areas:
-            "current heats"
             "announce heats"
-            "live heats";
-    }
-
-    @media (min-width: 1400px) {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(320px, 400px);
-        grid-template-areas:
-            "current announce heats"
-            "live announce heats";
+            "current current"
+            "live live";
     }
 }
 
@@ -45,11 +38,6 @@
 
 .speaker-heats {
     grid-area: heats;
-
-    @media (min-width: 900px) {
-        position: sticky;
-        top: 12px;
-    }
 }
 
 .speaker-live {

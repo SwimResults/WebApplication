@@ -9,14 +9,6 @@
 @if (meetingId()) {
     <div class="speaker-grid">
         <sr-speaker-heat-card
-            class="speaker-current"
-            [cardTitle]="'SPEAKER.CURRENT_HEAT' | translate"
-            [heat]="current()"
-            [live]="true"
-            [emptyText]="'SPEAKER.NO_CURRENT_HEAT' | translate"
-        ></sr-speaker-heat-card>
-
-        <sr-speaker-heat-card
             class="speaker-announce"
             [cardTitle]="'SPEAKER.ANNOUNCE_HEAT' | translate"
             [heat]="announce()"
@@ -72,6 +64,14 @@
             (toggleAnnounced)="toggleAnnounced($event)"
             (resetAnnounced)="resetAnnounced()"
         ></sr-speaker-heat-list>
+
+        <sr-speaker-heat-card
+            class="speaker-current"
+            [cardTitle]="'SPEAKER.CURRENT_HEAT' | translate"
+            [heat]="current()"
+            [live]="true"
+            [emptyText]="'SPEAKER.NO_CURRENT_HEAT' | translate"
+        ></sr-speaker-heat-card>
 
         <section class="speaker-live">
             <h2>{{ 'SPEAKER.LIVETIMING' | translate }}</h2>
