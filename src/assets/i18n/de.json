@@ -195,6 +195,7 @@
     "START": {
         "LANE": "Bahn",
         "EVENT_SHORT": "WK",
+        "OWN_STYLE_HINT": "Eigene Lage: dieser Start schwimmt eine andere Lage als der Wettkampf (z. B. Punkte-Wettkampf).",
         "LANE_STAYS_EMPTY": "Bahn {{lane}} bleibt frei"
     },
     "ATHLETE": {

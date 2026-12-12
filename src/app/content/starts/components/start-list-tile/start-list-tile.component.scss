@@ -107,6 +107,7 @@
                 overflow-x: hidden;
             }
 
+
             &.self {
                 color: #bb34e1;
             }
@@ -118,6 +119,20 @@
 
         .duration {
             width: 90px;
+        }
+
+        // the start's own style (points races), when the list doesn't show the style column:
+        // a second line below the athlete, so the time columns stay aligned
+        .own-style {
+            display: block;
+            width: fit-content;
+            margin-top: 2px;
+            padding: 0 6px;
+            border: 1px solid colors.$color-sr-second;
+            border-radius: 4px;
+            color: colors.$color-sr-second;
+            font-size: 0.85em;
+            white-space: nowrap;
         }
 
         .registration-time {
