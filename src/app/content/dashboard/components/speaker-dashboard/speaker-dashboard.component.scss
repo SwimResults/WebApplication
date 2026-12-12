@@ -6,7 +6,7 @@
     grid-template-columns: repeat(auto-fill, minmax(314px, 1fr));
 }
 
-// heat to announce and heat list side by side (one column on phones); the current heat and its livetiming below
+// heat to announce (with the current heat) and heat list side by side, one column on phones; the livetiming below
 .speaker-grid {
     display: grid;
     gap: 24px;
@@ -15,7 +15,6 @@
     grid-template-areas:
         "announce"
         "heats"
-        "current"
         "live";
     align-items: start;
 
@@ -23,17 +22,13 @@
         grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
         grid-template-areas:
             "announce heats"
-            "current current"
             "live live";
     }
 }
 
-.speaker-current {
-    grid-area: current;
-}
-
 .speaker-announce {
     grid-area: announce;
+    container-type: inline-size;
 }
 
 .speaker-heats {
@@ -45,6 +40,72 @@
 
     h2 {
         margin-top: 0;
+    }
+}
+
+.current-heat {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: rgba(colors.$color-red, 0.06);
+}
+
+// a narrow card puts the current heat below the numbers, across the card
+@container (max-width: 640px) {
+    .current-heat {
+        margin-left: 0;
+        flex-basis: 100%;
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+.current-heat-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: colors.$color-text-gray;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.current-heat-numbers {
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.current-heat-event {
+    color: colors.$color-text-gray;
+    font-size: 14px;
+}
+
+.live-indicator {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    background-color: colors.$color-red;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-indicator {
+        animation: none;
     }
 }
 

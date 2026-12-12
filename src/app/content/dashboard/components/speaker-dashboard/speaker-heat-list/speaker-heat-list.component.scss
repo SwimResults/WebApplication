@@ -27,8 +27,10 @@ sr-panel {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 4px 0;
+    padding: 4px 12px 4px 4px;
+    border-radius: 14px; // the event number's 10px plus the padding
     background-color: colors.$color-bg-contrast;
+    box-shadow: 0 0 20px -16px colors.$color-shadow-second;
 }
 
 .heat-group-title {

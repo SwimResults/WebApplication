@@ -10,8 +10,9 @@ sr-panel {
 
 .speaker-heat-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
+    gap: 12px 24px;
 }
 
 .speaker-heat-number {
@@ -62,28 +63,4 @@ sr-panel {
 .speaker-heat-empty {
     color: colors.$color-text-gray;
     margin: 0;
-}
-
-.live-indicator {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    background-color: colors.$color-red;
-    border-radius: 50%;
-    animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    0%, 100% {
-        opacity: 0;
-    }
-    50% {
-        opacity: 1;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .live-indicator {
-        animation: none;
-    }
 }

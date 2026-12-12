@@ -14,6 +14,26 @@
             [heat]="announce()"
             [emptyText]="(loadingHeats() ? 'SPEAKER.LOADING' : 'SPEAKER.NOTHING_TO_ANNOUNCE') | translate"
         >
+            <div class="current-heat" cardAside>
+                <span class="current-heat-label">
+                    @if (current()) {
+                        <span class="live-indicator" aria-hidden="true"></span>
+                    }
+                    {{ 'SPEAKER.CURRENT_HEAT' | translate }}
+                </span>
+                @if (current(); as c) {
+                    <span class="current-heat-numbers">
+                        {{ 'COMMON.EVENT.SINGULAR' | translate }} {{ c.heat.event }} · {{ 'COMMON.HEAT.SINGULAR' | translate }} {{ c.heat.number }}/{{ c.heatAmount }}
+                    </span>
+                    @if (c.event; as e) {
+                        <span class="current-heat-event">
+                            {{ e.relay_distance ? e.relay_distance : e.distance }}m {{ 'COMMON.STYLE.' + e.style.name + '.NAME' | translate }} {{ e.name_extension }} {{ 'COMMON.GENDER.' + e.gender + '.NAME' | translate }}
+                        </span>
+                    }
+                } @else {
+                    <span class="current-heat-event">{{ 'SPEAKER.NO_CURRENT_HEAT' | translate }}</span>
+                }
+            </div>
             <div class="announce-actions">
                 <sr-icon-btn (btnClick)="pickRelative(-1)" [active]="announceIndex() > 0"
                              [attr.title]="'SPEAKER.PREV_HEAT' | translate">
@@ -64,14 +84,6 @@
             (toggleAnnounced)="toggleAnnounced($event)"
             (resetAnnounced)="resetAnnounced()"
         ></sr-speaker-heat-list>
-
-        <sr-speaker-heat-card
-            class="speaker-current"
-            [cardTitle]="'SPEAKER.CURRENT_HEAT' | translate"
-            [heat]="current()"
-            [live]="true"
-            [emptyText]="'SPEAKER.NO_CURRENT_HEAT' | translate"
-        ></sr-speaker-heat-card>
 
         <section class="speaker-live">
             <h2>{{ 'SPEAKER.LIVETIMING' | translate }}</h2>

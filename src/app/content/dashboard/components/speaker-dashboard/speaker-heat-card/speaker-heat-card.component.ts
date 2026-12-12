@@ -5,7 +5,10 @@ import {PanelComponent} from '../../../../../shared/elements/panel/panel.compone
 import {HeatTimesComponent} from '../../../../../shared/elements/heat-times/heat-times.component';
 import {SpeakerHeat} from '../speaker-heat';
 
-/** Event and heat number in large type, the event name and the heat's times; content goes below. */
+/**
+ * Event and heat number in large type, the event name and the heat's times; content goes below, an element with
+ * `cardAside` next to the numbers.
+ */
 @Component({
     selector: 'sr-speaker-heat-card',
     templateUrl: './speaker-heat-card.component.html',
@@ -17,5 +20,4 @@ export class SpeakerHeatCardComponent {
     readonly heat = input<SpeakerHeat>();
     /** shown instead of the heat when there is none */
     readonly emptyText = input<string>('');
-    readonly live = input(false);
 }
