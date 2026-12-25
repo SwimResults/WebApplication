@@ -5,13 +5,14 @@ import {PanelComponent} from '../../elements/panel/panel.component';
 import {IconPanelComponent} from '../../elements/icon-panel/icon-panel.component';
 import {HeaderButtonsComponent} from './header-buttons/header-buttons.component';
 import {MatIcon} from "@angular/material/icon";
+import {TranslateModule} from "@ngx-translate/core";
 import {MeetingImpl} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
-    imports: [PanelComponent, IconPanelComponent, HeaderButtonsComponent, MatIcon]
+    imports: [TranslateModule, PanelComponent, IconPanelComponent, HeaderButtonsComponent, MatIcon]
 })
 export class HeaderComponent {
   private routeService = inject(RouteService);

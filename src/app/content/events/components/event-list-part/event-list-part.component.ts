@@ -43,9 +43,8 @@ export class EventListPartComponent implements OnInit {
                 }
                 this.fetchingHeats.fetching = false;
             },
-            error: err => {
-                this.fetchingHeats.fetching = false;
-                console.log(err);
+            error: _ => {
+                this.fetchingHeats.fetching = false; // the events are shown without times
             }
         })
     }

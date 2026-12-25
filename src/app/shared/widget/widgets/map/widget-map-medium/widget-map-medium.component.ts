@@ -41,7 +41,6 @@ export class WidgetMapMediumComponent implements OnDestroy {
     if (this.meeting) {
       return 'https://www.google.com/maps/embed/v1/place?key=AIzaSyCSsDd54wOfUNyJNeqTUeIEItOtlIgE_gs&q=' + this.meeting.location.name + ' ' + this.meeting.location.street + ' ' + this.meeting.location.number + ' ' + this.meeting.location.city + ' ' + this.meeting.location.postal_code + '&zoom=10'
     }
-    console.log("failed fetching map url")
     return ""
   }
 }

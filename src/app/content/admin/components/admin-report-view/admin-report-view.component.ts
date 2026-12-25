@@ -36,9 +36,7 @@ export class AdminReportViewComponent implements OnInit, OnDestroy {
                 this.reports = reports;
                 this.sortReports();
             },
-            error: err => {
-                console.log(err);
-            }
+            error: _ => { /* the list stays empty */ }
         })
     }
 
@@ -57,7 +55,6 @@ export class AdminReportViewComponent implements OnInit, OnDestroy {
     private handleReportUpdate() {
         return {
             next: (updatedReport: UserReport) => {
-                console.log(updatedReport);
                 const index = this.reports.findIndex(r => r._id === updatedReport._id);
                 if (index !== -1) {
                     this.reports[index] = updatedReport;

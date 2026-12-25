@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {EventListComponent} from './event-list.component';
 
-import {provideHttpClientTesting} from "@angular/common/http/testing";
+import {HttpTestingController, provideHttpClientTesting} from "@angular/common/http/testing";
 import {TranslateModule} from "@ngx-translate/core";
 import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
@@ -27,5 +27,22 @@ describe('EventListComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('shows an error instead of loading forever, and loads again with the button', () => {
+    const http = TestBed.inject(HttpTestingController);
+    component.meetingId = 'T';
+    component.fetchEvents();
+    http.expectOne(r => r.url.includes('event/meet/T')).error(new ProgressEvent('error'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('sr-spinner')).toBeNull();
+
+    fixture.nativeElement.querySelector('sr-load-error button').click();
+    const requests = http.match(r => r.url.includes('/meet/T'));
+    expect(requests.length).toBe(2); // events and breaks
+    for (const request of requests) request.flush([]);
+    fixture.detectChanges();
+    expect(component.failed).toBeFalse();
+    expect(fixture.nativeElement.querySelector('sr-load-error')).toBeNull();
   });
 });

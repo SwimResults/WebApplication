@@ -2,13 +2,14 @@ import { Component, OnInit, inject } from '@angular/core';
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {MeetingListTileComponent} from '../meeting-list-tile/meeting-list-tile.component';
 import {TranslateModule} from '@ngx-translate/core';
+import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
 import {MeetingImpl, MeetingStates, MeetingService, FetchingModel} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-meeting-list',
     templateUrl: './meeting-list.component.html',
     styleUrls: ['./meeting-list.component.scss'],
-    imports: [SpinnerComponent, MeetingListTileComponent, TranslateModule]
+    imports: [LoadErrorComponent, SpinnerComponent, MeetingListTileComponent, TranslateModule]
 })
 export class MeetingListComponent implements OnInit{
   private meetingService = inject(MeetingService);
@@ -23,6 +24,7 @@ export class MeetingListComponent implements OnInit{
   nextUpcomingMeetings: MeetingImpl[] = [];
 
   fetching: FetchingModel = {fetching: false};
+  failed: boolean = false;
 
 
   ngOnInit(): void {
@@ -32,6 +34,7 @@ export class MeetingListComponent implements OnInit{
 
   fetchMeetings() {
     this.fetching.fetching = true;
+    this.failed = false;
     this.meetingService.getMeetings().subscribe({next: data => {
       if (data) {
         const meetings: MeetingImpl[] = [];
@@ -46,7 +49,8 @@ export class MeetingListComponent implements OnInit{
       }
       this.fetching.fetching = false;
     }, error: _ => {
-        //this.fetching = false;
+        this.fetching.fetching = false;
+        this.failed = true;
     }});
   }
 

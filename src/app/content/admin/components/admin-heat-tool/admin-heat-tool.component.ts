@@ -103,8 +103,6 @@ export class AdminHeatToolComponent implements OnInit {
     if (!this.meetingId) return;
     this.fetchingStarts.fetching = true;
     this.startService.getStartsByMeetingAndEventAndHeat(this.meetingId, this.currentEvent, this.currentHeat).subscribe(data => {
-      console.log("fetched:")
-      console.log(data)
       if (data) {
         if (data.length > 0) {
           this.heat = new HeatImpl(data[0].heat);
@@ -228,7 +226,6 @@ export class AdminHeatToolComponent implements OnInit {
 
       time += ":00.000Z";
 
-      console.log(time);
 
       this.heatService.updateHeatTime(this.heat._id, tt, time).subscribe({
         next: (_ => {
@@ -247,7 +244,6 @@ export class AdminHeatToolComponent implements OnInit {
     const meters = this.resultForm.value.meters;
     const finished = this.resultForm.value.finished;
 
-    console.log(finished);
 
     result = result.replaceAll(":", "");
     result = result.replaceAll(",", "");

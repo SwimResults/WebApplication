@@ -25,11 +25,17 @@ export class AuthService {
     setup() {
         this.oAuthService.configure(authConfig);
         this.oAuthService.loadDiscoveryDocumentAndTryLogin().then(_ => {
+            if (!this.oAuthService.getRefreshToken()) { // not logged in
+                this.loadTokenData();
+                return;
+            }
             this.refreshToken().then(_ => {
                 this.oAuthService.setupAutomaticSilentRefresh();
             }).catch(_ => {
                 this.setAuthenticated(false);
             });
+        }).catch(_ => {
+            this.setAuthenticated(false);
         })
     }
 

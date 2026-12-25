@@ -31,7 +31,6 @@ export class SettingsUserAthleteComponent implements OnInit {
 
     fetchUser() {
         this.userService.getUser().subscribe(data => {
-            console.log("fetching athlete for user: " + data.keycloak_id);
             this.user = data;
             if (this.user && this.user.own_athlete_id) {
                 this.athleteService.getAthleteById(this.user.own_athlete_id).subscribe(data => {

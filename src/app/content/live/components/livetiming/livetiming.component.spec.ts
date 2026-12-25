@@ -7,6 +7,7 @@ import {TranslateModule} from "@ngx-translate/core";
 import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../app.routes";
+import {LiveStatusImpl} from '@swimresults/angular';
 import {OAuthModule} from "angular-oauth2-oidc";
 
 describe('LivetimingComponent', () => {
@@ -55,5 +56,57 @@ describe('LivetimingComponent', () => {
         expect(component.currentHeat).toBe(1);
         expect(component.heat?.number).toBe(1);
         expect(component.fetchingHeat.fetching).toBeFalse();
+    });
+
+    it('loads the starts only when the live status changed, and rarely in between', () => {
+        const status = (heat: string, dataSecondsAgo: number, type = 'HEAT') => new LiveStatusImpl({
+            meeting: 'T', type, server_time: new Date().toISOString(),
+            last_data_at: new Date(1766000000000 - dataSecondsAgo * 1000).toISOString(),
+            current: {_id: heat, meeting: 'T', event: 1, number: 1}
+        } as any);
+        const fetch = spyOn(component, 'fetchData').and.callFake(() => { (component as any).lastFetchAt = Date.now(); });
+        component.liveSettingsData.isLive = true;
+        jasmine.clock().install();
+        jasmine.clock().mockDate(new Date(1766000000000));
+        try {
+            component.onLiveStatus(status('a', 10));
+            component.fetchData();
+            fetch.calls.reset();
+
+            component.onLiveStatus(status('a', 10));
+            component.checkLiveCycle(Date.now() + 3000);
+            expect(fetch).not.toHaveBeenCalled();
+
+            component.onLiveStatus(status('a', 5)); // new timing data
+            component.checkLiveCycle(Date.now() + 3000); // once more: the data is saved after it is announced
+            component.checkLiveCycle(Date.now() + 6000);
+            expect(fetch).toHaveBeenCalledTimes(2);
+
+            component.checkLiveCycle(Date.now() + 31000); // corrections that aren't timing data
+            expect(fetch).toHaveBeenCalledTimes(3);
+            component.checkLiveCycle(Date.now() + 100000); // no live status any more
+            expect(fetch).toHaveBeenCalledTimes(4);
+
+            component.onLiveStatus(status('a', 5, 'END'));
+            component.checkLiveCycle(Date.now() + 3000);
+            fetch.calls.reset();
+            component.checkLiveCycle(Date.now() + 100000);
+            expect(fetch).not.toHaveBeenCalled();
+        } finally {
+            jasmine.clock().uninstall();
+        }
+    });
+
+    it('offers to try again if the starts cannot be loaded', () => {
+        const http = TestBed.inject(HttpTestingController);
+        component.meetingId = 'T';
+        component.liveSettingsData.isLive = false;
+        component.fetchHeat();
+        http.expectOne(r => r.url.endsWith('start/meet/T/event/1/heat/1')).error(new ProgressEvent('error'));
+        expect(component.failed).toBeTrue();
+        component.fetchHeat();
+        http.expectOne(r => r.url.endsWith('start/meet/T/event/1/heat/1')).flush([]);
+        expect(component.failed).toBeFalse();
+        expect(component.noStarts).toBeTrue();
     });
 });

@@ -33,8 +33,7 @@ export const appConfig = {
                     provide: TranslateLoader,
                     useFactory: HttpLoaderFactory,
                     deps: [HttpClient]
-                },
-                defaultLanguage: 'de'
+                }
             }),
             OAuthModule.forRoot({
                 resourceServer: {

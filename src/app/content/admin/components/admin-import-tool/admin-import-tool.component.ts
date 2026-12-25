@@ -101,7 +101,6 @@ export class AdminImportToolComponent implements OnInit {
         if (!this.meetingId) return;
         this.runningImport = true;
 
-        console.log("starting import...");
 
         const excludes: number[] = [];
         if (this.importForm.value.exclude) {
@@ -133,8 +132,6 @@ export class AdminImportToolComponent implements OnInit {
         if (this.importForm.value.fileType === 'pdf_txt') {
             this.importService.readToPdfBeforeImport(data).subscribe({
                 next: (newData => {
-                    console.log("successfully send pdf to text for '" + this.importForm.value.url + "'")
-                    console.log(newData.text)
 
                     const dialogRef = this.dialog.open(AdminImportTextDialogComponent, {
                         data: newData,
@@ -142,11 +139,9 @@ export class AdminImportToolComponent implements OnInit {
                     });
 
                     dialogRef.afterClosed().subscribe(result => {
-                        console.log('The dialog was closed');
 
                         this.importService.importFile(result).subscribe({
                             next: (_ => {
-                                console.log("successfully send import for text")
                                 this.runningImport = false;
                             }),
                             error: err => {
@@ -164,7 +159,6 @@ export class AdminImportToolComponent implements OnInit {
         } else {
             this.importService.importFile(data).subscribe({
                 next: (_ => {
-                    console.log("successfully send import for '" + this.importForm.value.url + "'")
                     this.runningImport = false;
                 }),
                 error: err => {

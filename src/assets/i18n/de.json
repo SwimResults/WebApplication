@@ -66,6 +66,11 @@
                 "ATHLETE": "Sportler- und Vereinsservice",
                 "USER": "Benutzerservice",
                 "IMPORT": "Importservice"
+            },
+            "LOAD": {
+                "MESSAGE": "Das konnte gerade nicht geladen werden. Prüfe deine Internetverbindung oder versuche es gleich noch einmal.",
+                "RETRY": "Erneut versuchen",
+                "NOT_FOUND": "Diese Seite gibt es nicht."
             }
         },
         "FORM": {
@@ -159,12 +164,12 @@
             "SHORT": "L"
         },
         "EVENT": {
-          "SINGULAR": "Wettkampf"
+            "SINGULAR": "Wettkampf"
         },
         "LANE": {
-          "SINGULAR": "Bahn",
-          "PLURAL": "Bahnen",
-          "SHORT": "B"
+            "SINGULAR": "Bahn",
+            "PLURAL": "Bahnen",
+            "SHORT": "B"
         },
         "DATE": {
             "MONTH": {
@@ -190,6 +195,22 @@
                 "5": "Freitag",
                 "6": "Samstag"
             }
+        },
+        "LABEL": {
+            "MENU": "Menü öffnen",
+            "LANGUAGE": "Sprache auswählen",
+            "FEEDBACK": "Feedback und Fehler melden",
+            "ACCOUNT": "Konto",
+            "SEARCH": "Suchen",
+            "MORE": "Mehr zu {{name}}",
+            "SET_OWN_ATHLETE": "{{name}} als eigenen Sportler festlegen",
+            "UNSET_OWN_ATHLETE": "{{name}} nicht mehr als eigenen Sportler verwenden",
+            "FIRST_EVENT": "Erster Wettkampf",
+            "PREV_EVENT": "Vorheriger Wettkampf",
+            "PREV_HEAT": "Vorheriger Lauf",
+            "NEXT_HEAT": "Nächster Lauf",
+            "NEXT_EVENT": "Nächster Wettkampf",
+            "LAST_EVENT": "Letzter Wettkampf"
         }
     },
     "START": {
@@ -311,7 +332,9 @@
         "DATA_DELAYED": "Keine neuen Live-Daten seit {{minutes}} Min. Die Daten kommen direkt von der Zeitnahme der Veranstaltung.",
         "DATA_DELAYED_SHORT": "Keine neuen Live-Daten seit {{minutes}} Min.",
         "UPDATED_AT": "Aktualisiert {{time}} Uhr",
-        "WARNINGS": "Hinweise zur Veranstaltung"
+        "WARNINGS": "Hinweise zur Veranstaltung",
+        "OVER_MESSAGE": "Die Veranstaltung ist beendet. Alle Ergebnisse findest du bei den Wettkämpfen.",
+        "RESULTS_BUTTON": "Zu den Ergebnissen"
     },
     "SPEAKER": {
         "TITLE": "Sprecher-Ansicht",
