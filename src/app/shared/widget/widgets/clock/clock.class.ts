@@ -9,12 +9,19 @@ export class Clock {
     currentDate: string = "dd.MM.YYYY";
     time: Date = new Date();
 
+    private interval?: ReturnType<typeof setInterval>;
+
     run(): void {
+        this.stop();
         this.fetchTime();
 
-        setInterval(() => {
+        this.interval = setInterval(() => {
             this.fetchTime();
         }, this.clockUpdateInterval);
+    }
+
+    stop(): void {
+        clearInterval(this.interval);
     }
 
     fetchTime(): void {

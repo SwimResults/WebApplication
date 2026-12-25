@@ -31,7 +31,6 @@ export class AuthComponent implements OnDestroy {
           if (!stateUrl.startsWith('/')) {
             stateUrl = decodeURIComponent(stateUrl);
           }
-          console.log(`There was state of ${this.oAuthService.state}, so we are sending you to: ${stateUrl}`);
           this.router.navigateByUrl(stateUrl).then(r => {
             if (!r) {
               this.router.navigateByUrl("/");
@@ -40,7 +39,6 @@ export class AuthComponent implements OnDestroy {
         }
 
         const scopes = this.oAuthService.getGrantedScopes();
-        console.debug('scopes', scopes);
 
         this.authService.setAuthenticated(true);
         this.authService.setScopes(scopes)

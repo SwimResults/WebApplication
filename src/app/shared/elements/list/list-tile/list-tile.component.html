@@ -31,13 +31,14 @@
     </div>
     <div class="list-right">
         @if (config.showMoreButton) {
-            <button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="contextMenu">
+            <button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="contextMenu"
+                    [attr.aria-label]="'COMMON.LABEL.MORE' | translate: {name: entry.name}">
                 <mat-icon>more_horiz</mat-icon>
             </button>
         }
         @if (config.showSetUserAthleteButton) {
         <button
-            (click)="onSetUserAthlete()"
+            (click)="onSetUserAthlete()" [attr.aria-label]="'COMMON.LABEL.SET_OWN_ATHLETE' | translate: {name: entry.name}"
             class="sr-btn-bar sr-btn-icon sr-btn"
         >
             @if (fetchingSetUserAthlete.fetching) {
@@ -50,7 +51,7 @@
         }
         @if (config.showUnsetUserAthleteButton) {
         <button
-            (click)="onUnsetUserAthlete()"
+            (click)="onUnsetUserAthlete()" [attr.aria-label]="'COMMON.LABEL.UNSET_OWN_ATHLETE' | translate: {name: entry.name}"
             class="sr-btn-bar sr-btn-icon sr-btn"
         >
             @if (fetchingSetUserAthlete.fetching) {

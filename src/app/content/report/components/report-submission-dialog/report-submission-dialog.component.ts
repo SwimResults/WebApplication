@@ -52,8 +52,7 @@ export class ReportSubmissionDialogComponent {
                 this.snackBarService.openAndTranslate("REPORT.DIALOG.SUBMIT.SUCCESS_MESSAGE");
                 this.dialogRef.close();
             },
-            error: err => {
-                console.log(err);
+            error: _ => {
                 this.snackBarService.openAndTranslate("REPORT.DIALOG.SUBMIT.FAILURE_MESSAGE");
             }
         })

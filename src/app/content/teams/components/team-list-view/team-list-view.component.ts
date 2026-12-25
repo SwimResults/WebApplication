@@ -18,23 +18,29 @@ export class TeamListViewComponent {
   listTeams: TeamListTile[] = [];
 
   fetchingTeams: FetchingModel = {fetching: false};
+  teamsFailed: boolean = false;
 
   fetchTeams(request: RefreshListRequest) {
     this.fetchingTeams.fetching = true;
+        this.teamsFailed = false;
+        const error = () => {
+            this.teamsFailed = true;
+            this.fetchingTeams.fetching = false;
+        };
     if (request.paging.offset == 0) {
       this.teams = [];
       this.listTeams = [];
     }
     if (this.meetingId !== undefined) {
-      this.teamService.getTeamsByMeeting(this.meetingId, request.paging).subscribe(data => {
+      this.teamService.getTeamsByMeeting(this.meetingId, request.paging).subscribe({next: data => {
         this.appendTeams(data)
         this.fetchingTeams.fetching = false;
-      })
+      }, error})
     } else {
-      this.teamService.getTeams(request.paging).subscribe(data => {
+      this.teamService.getTeams(request.paging).subscribe({next: data => {
         this.appendTeams(data)
         this.fetchingTeams.fetching = false;
-      })
+      }, error})
     }
   }
 

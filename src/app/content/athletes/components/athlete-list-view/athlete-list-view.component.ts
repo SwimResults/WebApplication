@@ -23,16 +23,24 @@ export class AthleteListViewComponent {
 
     fetchingAthletes: FetchingModel = {fetching: false};
     fetchingFollowing: FetchingModel = {fetching: false};
+    athletesFailed: boolean = false;
+    followingFailed: boolean = false;
 
     fetchFollowing(request?: RefreshListRequest) {
         if (request && request.paging.offset != 0) return;
         this.fetchingFollowing.fetching = true;
-        this.userService.getUser().subscribe(data => {
+        this.followingFailed = false;
+        const error = () => {
+            this.followingFailed = true;
+            this.fetchingFollowing.fetching = false;
+        };
+        this.userService.getUser().subscribe({next: data => {
             this.following = [];
+            this.listFollowing = [];
             if (data.following) {
                 if (data.following.length <= 0) this.fetchingFollowing.fetching = false;
                 for (const follower of data.following) {
-                    this.athleteService.getAthleteById(follower.athlete_id).subscribe(ath => {
+                    this.athleteService.getAthleteById(follower.athlete_id).subscribe({next: ath => {
                         if (!this.meetingId) {
                             this.following.push(ath);
                             this.appendFollowing(ath);
@@ -45,12 +53,12 @@ export class AthleteListViewComponent {
                             }
                         }
                         this.fetchingFollowing.fetching = false;
-                    })
+                    }, error})
                 }
             } else {
                 this.fetchingFollowing.fetching = false;
             }
-        })
+        }, error})
     }
 
     appendFollowing(athlete: Athlete) {
@@ -60,20 +68,25 @@ export class AthleteListViewComponent {
 
     fetchAthletes(request: RefreshListRequest) {
         this.fetchingAthletes.fetching = true;
+        this.athletesFailed = false;
+        const error = () => {
+            this.athletesFailed = true;
+            this.fetchingAthletes.fetching = false;
+        };
         if (request.paging.offset == 0) {
             this.athletes = [];
             this.listAthletes = [];
         }
         if (this.meetingId == undefined) {
-            this.athleteService.getAthletes(request.paging).subscribe(data => {
+            this.athleteService.getAthletes(request.paging).subscribe({next: data => {
                 this.appendAthletes(data);
                 this.fetchingAthletes.fetching = false;
-            })
+            }, error})
         } else {
-            this.athleteService.getAthletesByMeeting(this.meetingId, request.paging).subscribe(data => {
+            this.athleteService.getAthletesByMeeting(this.meetingId, request.paging).subscribe({next: data => {
                 this.appendAthletes(data);
                 this.fetchingAthletes.fetching = false;
-            })
+            }, error})
         }
     }
 

@@ -2,7 +2,8 @@
 <!--  <mat-icon>menu</mat-icon>-->
 <!--</button>-->
 
-<button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="languageMenu">
+<button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="languageMenu"
+        [attr.aria-label]="'COMMON.LABEL.LANGUAGE' | translate">
   <mat-icon>translate</mat-icon>
 </button>
 
@@ -38,7 +39,8 @@
     </button>
 </mat-menu>
 
-<button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="feedbackMenu">
+<button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="feedbackMenu"
+        [attr.aria-label]="'COMMON.LABEL.FEEDBACK' | translate">
     <mat-icon>feedback</mat-icon>
 </button>
 
@@ -62,7 +64,8 @@
     </button>
 </mat-menu>
 
-<button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="accountMenu">
+<button class="sr-btn-bar sr-btn-icon sr-btn" [matMenuTriggerFor]="accountMenu"
+        [attr.aria-label]="'COMMON.LABEL.ACCOUNT' | translate">
   <mat-icon>account_circle</mat-icon>
 </button>
 

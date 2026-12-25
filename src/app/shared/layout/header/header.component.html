@@ -1,6 +1,7 @@
 <sr-panel class="header">
     <sr-icon-panel class="icon" [icon]="has_meeting ? 'event' : 'public'"></sr-icon-panel>
-    <sr-icon-panel class="icon-btn-menu" icon="menu" (click)="showMenu()"></sr-icon-panel>
+    <sr-icon-panel class="icon-btn-menu" icon="menu" (click)="showMenu()" (keydown.enter)="showMenu()"
+                   role="button" tabindex="0" [attr.aria-label]="'COMMON.LABEL.MENU' | translate"></sr-icon-panel>
     @if (has_meeting && meeting) {
         <div class="title-box">
             <span class="title">

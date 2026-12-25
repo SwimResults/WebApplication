@@ -1,7 +1,10 @@
 @if (fetchingParts.fetching) {
     <sr-spinner></sr-spinner>
 }
-@if (!fetchingParts.fetching && meeting && meetingId) {
+@if (failed) {
+    <sr-load-error (retry)="retry()"></sr-load-error>
+}
+@if (!failed && !fetchingParts.fetching && meeting && meetingId) {
     @if (!parts || parts.length <= 0) {
         <sr-no-content>
             {{ 'EVENT.LIST.NO_EVENTS_MESSAGE' | translate }}

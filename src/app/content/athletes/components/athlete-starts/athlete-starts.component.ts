@@ -3,6 +3,7 @@ import {StartListComponent} from '../../../starts';
 import {PanelComponent} from "../../../../shared/elements/panel/panel.component";
 import {TranslateModule} from "@ngx-translate/core";
 import {SpinnerComponent} from "../../../../shared/elements/spinner/spinner.component";
+import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
 import {StartService, Start, StartImpl, StartListTileConfig, FetchingModel} from '@swimresults/angular';
 
 export interface AthleteStartsDay {
@@ -15,7 +16,7 @@ export interface AthleteStartsDay {
     selector: 'sr-athlete-starts',
     templateUrl: './athlete-starts.component.html',
     styleUrls: ['./athlete-starts.component.scss'],
-    imports: [StartListComponent, PanelComponent, TranslateModule, SpinnerComponent]
+    imports: [LoadErrorComponent, StartListComponent, PanelComponent, TranslateModule, SpinnerComponent]
 })
 export class AthleteStartsComponent implements OnInit {
     private startService = inject(StartService);
@@ -27,6 +28,7 @@ export class AthleteStartsComponent implements OnInit {
     startByMeeting: Map<string, Start[]> = new Map<string, Start[]>();
 
     fetchingStarts: FetchingModel = {fetching: false};
+    failed: boolean = false;
 
     config: StartListTileConfig = {} as StartListTileConfig;
 
@@ -52,18 +54,23 @@ export class AthleteStartsComponent implements OnInit {
 
     fetchStarts() {
         this.fetchingStarts.fetching = true;
+        this.failed = false;
+        const error = () => {
+            this.failed = true;
+            this.fetchingStarts.fetching = false;
+        };
         if (this.meetingId === undefined) {
-            this.startService.getStartsByAthlete(this.athleteId).subscribe(data => {
-                this.starts = data;
+            this.startService.getStartsByAthlete(this.athleteId).subscribe({next: data => {
+                this.starts = data ?? [];
                 this.extractStartsByMeeting();
                 this.fetchingStarts.fetching = false;
-            })
+            }, error})
         } else {
-            this.startService.getStartsByMeetingAndAthlete(this.meetingId, this.athleteId).subscribe(data => {
-                this.starts = data;
+            this.startService.getStartsByMeetingAndAthlete(this.meetingId, this.athleteId).subscribe({next: data => {
+                this.starts = data ?? [];
                 this.extractStartsByDay();
                 this.fetchingStarts.fetching = false;
-            })
+            }, error})
         }
     }
 

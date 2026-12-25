@@ -39,7 +39,6 @@ export class WidgetDelaySmallComponent implements OnInit, OnDestroy {
     ngOnInit() {
         this.fetchCurrentDelay();
         this.interval = setInterval(() => {
-            console.log("DELAY CYCLE RUNNING: interval: " + this.delayInterval + " rnd: " + Math.random());
             this.fetchCurrentDelay();
         }, this.delayInterval);
 

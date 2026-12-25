@@ -12,6 +12,9 @@ export class BtnComponent {
   @Input() active: boolean = true;
   @Input() loading: boolean = false;
 
+  /** name for screen readers and tooltip; needed if the button shows only an icon */
+  @Input() label?: string;
+
   @Input() layout: "normal" | "no-background" = "normal";
 
   @Output() btnClick: EventEmitter<boolean> = new EventEmitter<boolean>()

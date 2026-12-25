@@ -27,7 +27,10 @@
                 @if ((fetching.fetching && data.length <= 0) || showFetchingSpinner && fetching.fetching) {
                     <sr-spinner></sr-spinner>
                 }
-                @if (!fetching.fetching && data.length <= 0) {
+                @if (failed && !fetching.fetching) {
+                    <sr-load-error (retry)="retry()"></sr-load-error>
+                }
+                @if (!failed && !fetching.fetching && data.length <= 0) {
                     <span>{{ 'COMMON.LIST.NO_ENTRIES_MESSAGE' | translate }}</span>
                 }
             </div>

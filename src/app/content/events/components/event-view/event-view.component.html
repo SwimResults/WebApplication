@@ -37,7 +37,10 @@
     <sr-spinner></sr-spinner>
 }
 
-@if (!fetchingStarts.fetching) {
+@if (!fetchingStarts.fetching && (failed || notFound)) {
+    <sr-load-error [notFound]="notFound" (retry)="retry()"></sr-load-error>
+}
+@if (!fetchingStarts.fetching && !failed && !notFound) {
     <div class="event-start-list">
         @if ((starts.length <= 0 && listMode !== 'results')
         ||

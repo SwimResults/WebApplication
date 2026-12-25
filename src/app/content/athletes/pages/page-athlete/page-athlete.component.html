@@ -1,7 +1,10 @@
 @if (fetchingAthlete.fetching) {
     <sr-spinner></sr-spinner>
 }
-@if (!fetchingAthlete.fetching) {
+@if (error) {
+    <sr-load-error [notFound]="error === 'NOT_FOUND'" (retry)="fetchAthlete()"></sr-load-error>
+}
+@if (!fetchingAthlete.fetching && !error) {
     @if (athlete._id) {
         <sr-athlete-profile-intro [athlete]="athlete"></sr-athlete-profile-intro>
     }

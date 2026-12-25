@@ -11,13 +11,15 @@ import {PanelComponent} from '../../../../shared/elements/panel/panel.component'
 import {StartListComponent} from '../../../starts';
 import {TranslateModule} from '@ngx-translate/core';
 import {UserDataService} from "../../../../core/service/user-data.service";
+import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
+import {isNotFound} from '../../../../core/function/error.functions';
 import {Start, StartImpl, StartListTileConfig, EventService, FileService, StartService, MeetingEvent, HeatImpl, MeetingImpl, MeetingStates, FetchingModel, StartResults, AthleteRelation} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-event-view',
     templateUrl: './event-view.component.html',
     styleUrls: ['./event-view.component.scss'],
-    imports: [BtnComponent, MatIcon, MatButtonToggleGroup, MatButtonToggle, SpinnerComponent, NoContentComponent, PanelComponent, StartListComponent, TranslateModule]
+    imports: [LoadErrorComponent, BtnComponent, MatIcon, MatButtonToggleGroup, MatButtonToggle, SpinnerComponent, NoContentComponent, PanelComponent, StartListComponent, TranslateModule]
 })
 export class EventViewComponent implements OnInit, OnDestroy {
     private activatedRoute = inject(ActivatedRoute);
@@ -61,6 +63,8 @@ export class EventViewComponent implements OnInit, OnDestroy {
     listMode: string = "lanes";
 
     fetchingStarts: FetchingModel = {fetching: false};
+    failed: boolean = false;
+    notFound: boolean = false;
 
     constructor() {
         this.meetingSubscription = this.routeService.currentMeeting.subscribe(data => {
@@ -89,6 +93,11 @@ export class EventViewComponent implements OnInit, OnDestroy {
         });
     }
 
+    retry() {
+        if (this.listMode === "results") this.fetchResultStarts(); else this.fetchStarts();
+        this.fetchEvent();
+    }
+
     changeListMode(t: string) {
         this.listMode = t
 
@@ -114,12 +123,10 @@ export class EventViewComponent implements OnInit, OnDestroy {
     fetchStarts() {
         if (this.meetingId) {
             this.fetchingStarts.fetching = true;
-            this.startService.getStartsByMeetingAndEvent(this.meetingId, this.eventNumber).subscribe(data => {
-                if (!data) {
-                    this.fetchingStarts.fetching = false;
-                    return;
-                }
-                this.starts = data;
+            this.failed = false;
+            this.startService.getStartsByMeetingAndEvent(this.meetingId, this.eventNumber).subscribe({next: data => {
+                this.starts = data ?? [];
+                this.fetchingStarts.fetching = false;
 
                 this.heats.clear();
 
@@ -160,21 +167,24 @@ export class EventViewComponent implements OnInit, OnDestroy {
                     // sort heats map by heat number
                     this.heats = new Map([...this.heats.entries()].sort((a, b) => a[0] - b[0]));
 
-                    this.fetchingStarts.fetching = false;
                     window.scrollTo(0, 0);
                 }
 
-            })
+            }, error: _ => {
+                this.fetchingStarts.fetching = false;
+                this.failed = true;
+            }})
         }
     }
 
     fetchResultStarts() {
         if (this.meetingId) {
             this.fetchingStarts.fetching = true;
+            this.failed = false;
             this.startService.getStartsByMeetingAndEventAsResults(this.meetingId, this.eventNumber).subscribe({
                     next: (data => {
                         this.resultStarts = [];
-                        for (const age of data) {
+                        for (const age of data ?? []) {
                             // ranked: the server sends the starts of the imported ranking, sorted, with their place
                             if (age.starts && !age.ranked) {
                                 age.starts = age.starts.sort((a, b) => {
@@ -230,6 +240,7 @@ export class EventViewComponent implements OnInit, OnDestroy {
                     }),
                     error: (_ => {
                         this.fetchingStarts.fetching = false;
+                        this.failed = true;
                     })
                 }
             );
@@ -238,14 +249,20 @@ export class EventViewComponent implements OnInit, OnDestroy {
 
     fetchEvent() {
         if (this.meetingId && this.eventNumber) {
-            this.eventService.getCachedEventByMeetingAndNumber(this.meetingId, this.eventNumber).subscribe(data => {
-                this.event = data;
-                if (this.meetingId)
-                    this.eventService.getEventByMeetingAndNumber(this.meetingId, this.eventNumber).subscribe(event => {
-                        this.event = event;
-                    })
+            this.notFound = false;
+            this.eventService.getCachedEventByMeetingAndNumber(this.meetingId, this.eventNumber).subscribe({
+                next: data => {
+                    this.event = data;
+                    if (this.meetingId)
+                        this.eventService.getEventByMeetingAndNumber(this.meetingId, this.eventNumber).subscribe({
+                            next: event => this.event = event,
+                            error: _ => { /* the cached event stays */ }
+                        })
+                },
+                error: error => {
+                    if (isNotFound(error)) this.notFound = true; else this.failed = true;
+                }
             })
-
         }
     }
 

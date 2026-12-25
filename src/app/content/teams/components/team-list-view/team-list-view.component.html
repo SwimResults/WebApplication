@@ -3,5 +3,6 @@
 <sr-list-view
   [data]="listTeams"
   [fetching]="fetchingTeams"
+  [failed]="teamsFailed"
   (refreshData)="fetchTeams($event)"
 ></sr-list-view>

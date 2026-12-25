@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Clock} from "../clock.class";
 
 @Component({
@@ -6,9 +6,13 @@ import {Clock} from "../clock.class";
     templateUrl: './../widget-clock.component.html',
     styleUrls: ['./widget-clock-medium.component.scss', './../widget-clock.component.scss']
 })
-export class WidgetClockMediumComponent implements OnInit {
+export class WidgetClockMediumComponent implements OnInit, OnDestroy {
     clock: Clock = new Clock();
     ngOnInit(): void {
         this.clock.run();
+    }
+
+    ngOnDestroy(): void {
+        this.clock.stop();
     }
 }

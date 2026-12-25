@@ -1,0 +1,7 @@
+<div class="load-error" role="alert">
+    <mat-icon>{{ notFound ? 'search_off' : 'cloud_off' }}</mat-icon>
+    <p>{{ (notFound ? 'COMMON.ERROR.LOAD.NOT_FOUND' : 'COMMON.ERROR.LOAD.MESSAGE') | translate }}</p>
+    @if (!notFound) {
+        <sr-btn (btnClick)="retry.emit()"><mat-icon>refresh</mat-icon> <span>{{ 'COMMON.ERROR.LOAD.RETRY' | translate }}</span></sr-btn>
+    }
+</div>

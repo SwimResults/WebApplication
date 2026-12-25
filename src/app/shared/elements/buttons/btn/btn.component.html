@@ -1,4 +1,5 @@
-<button type="submit" class="btn btn-{{color}} btn-{{layout}} btn-{{getActiveClass()}}" (click)="onClick()">
+<button type="submit" class="btn btn-{{color}} btn-{{layout}} btn-{{getActiveClass()}}" (click)="onClick()"
+        [attr.aria-label]="label" [attr.title]="label">
     @if (!loading) {
     <ng-content></ng-content>
     }

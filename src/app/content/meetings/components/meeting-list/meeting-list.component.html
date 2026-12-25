@@ -1,7 +1,10 @@
 @if (fetching.fetching) {
     <sr-spinner></sr-spinner>
 }
-@if (!fetching.fetching) {
+@if (failed) {
+    <sr-load-error (retry)="fetchMeetings()"></sr-load-error>
+}
+@if (!fetching.fetching && !failed) {
     <!-- @if (availableTags.length > 0) {
         <div class="meeting-filters">
             <span class="filter-title">{{ 'MEETINGS.LIST.FILTER_BY_TAG' | translate }}</span>

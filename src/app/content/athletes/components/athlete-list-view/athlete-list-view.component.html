@@ -6,6 +6,7 @@
             [data]="listFollowing"
             [useSearch]="false"
             [fetching]="fetchingFollowing"
+            [failed]="followingFailed"
             (refreshData)="fetchFollowing($event)"
         ></sr-list-view>
     }
@@ -17,6 +18,7 @@
     <sr-list-view
         [data]="listAthletes"
         [fetching]="fetchingAthletes"
+        [failed]="athletesFailed"
         (refreshData)="fetchAthletes($event)"
     ></sr-list-view>
 }

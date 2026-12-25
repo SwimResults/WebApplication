@@ -36,7 +36,7 @@
             </div>
             <div class="announce-actions">
                 <sr-icon-btn (btnClick)="pickRelative(-1)" [active]="announceIndex() > 0"
-                             [attr.title]="'SPEAKER.PREV_HEAT' | translate">
+                             [label]="'SPEAKER.PREV_HEAT' | translate">
                     <mat-icon>navigate_before</mat-icon>
                 </sr-icon-btn>
                 <sr-btn (btnClick)="toggleAnnounceHeat()" [layout]="announceIsAnnounced() ? 'no-background' : 'normal'">
@@ -47,7 +47,7 @@
                     }
                 </sr-btn>
                 <sr-icon-btn (btnClick)="pickRelative(1)" [active]="announceIndex() >= 0 && announceIndex() < heats().length - 1"
-                             [attr.title]="'SPEAKER.NEXT_HEAT' | translate">
+                             [label]="'SPEAKER.NEXT_HEAT' | translate">
                     <mat-icon>navigate_next</mat-icon>
                 </sr-icon-btn>
             </div>
