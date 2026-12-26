@@ -1,0 +1,30 @@
+@use "/src/colors";
+
+.year {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 2px 0 8px;
+    border: 1px solid colors.$color-hr-border;
+    border-radius: 8px;
+    background-color: colors.$color-bg-contrast;
+    color: colors.$color-sr-first;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+        border-color: colors.$color-sr-first;
+    }
+}
+
+b, .date {
+    font-family: Montserrat, sans-serif;
+}
+
+.date {
+    margin-left: 12px;
+    color: colors.$color-text-gray;
+}
+
+.current {
+    background-color: colors.$color-btn-second;
+}

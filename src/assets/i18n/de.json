@@ -241,6 +241,7 @@
         "CERTIFICATES": "Urkunden"
     },
     "HEADER": {
+        "OTHER_YEARS": "Andere Jahre dieser Veranstaltung",
         "MENU": {
             "FEEDBACK": {
                 "ADMIN_REPORTS_BUTTON": "Reports",
