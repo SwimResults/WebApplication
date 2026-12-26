@@ -1,5 +1,5 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import {CommonModule} from '@angular/common';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+
 import {RouterLink} from "@angular/router";
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
@@ -9,8 +9,9 @@ import {ReportService, UserReport, UserReportSubjectType} from '@swimresults/ang
 
 @Component({
     selector: 'sr-admin-report-view',
-    imports: [CommonModule, RouterLink, BtnComponent, MatIcon],
+    imports: [RouterLink, BtnComponent, MatIcon],
     templateUrl: './admin-report-view.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './admin-report-view.component.scss'
 })
 export class AdminReportViewComponent implements OnInit, OnDestroy {
@@ -36,9 +37,7 @@ export class AdminReportViewComponent implements OnInit, OnDestroy {
                 this.reports = reports;
                 this.sortReports();
             },
-            error: err => {
-                console.log(err);
-            }
+            error: _ => { /* the list stays empty */ }
         })
     }
 
@@ -57,7 +56,6 @@ export class AdminReportViewComponent implements OnInit, OnDestroy {
     private handleReportUpdate() {
         return {
             next: (updatedReport: UserReport) => {
-                console.log(updatedReport);
                 const index = this.reports.findIndex(r => r._id === updatedReport._id);
                 if (index !== -1) {
                     this.reports[index] = updatedReport;

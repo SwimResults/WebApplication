@@ -1,5 +1,5 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import {Observable, Subscription, map, of, switchMap} from "rxjs";
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import {EMPTY, Observable, Subscription, map, of, switchMap, timer} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {ActivatedRoute, RouterLink} from "@angular/router";
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
@@ -8,12 +8,13 @@ import {PanelComponent} from '../../../../shared/elements/panel/panel.component'
 import {LivetimingTableComponent} from './livetiming-table/livetiming-table.component';
 import {NoContentComponent} from '../../../../shared/elements/no-content/no-content.component';
 import {LivetimingControlsComponent} from './livetiming-controls/livetiming-controls.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {UserDataService} from "../../../../core/service/user-data.service";
 import {MatIcon} from "@angular/material/icon";
 import {BtnComponent} from "../../../../shared/elements/buttons/btn/btn.component";
 import {EventService, HeatService, StartService, Start, StartImpl, MeetingEventLivetiming, MeetingImpl, MeetingStates, StartListTileConfig, Heat, HeatImpl, FetchingModel, AthleteRelation, LiveStatusImpl} from '@swimresults/angular';
-import {LiveStatusService} from "../../../../core/service/live-status.service";
+import {LiveStatusService, isLiveActive, isLiveOver, pageVisible$} from "../../../../core/service/live-status.service";
+import {LoadErrorComponent} from "../../../../shared/elements/load-error/load-error.component";
 import {LiveStatusBannerComponent} from "./live-status-banner/live-status-banner.component";
 
 export interface ChangeHeatEvent {
@@ -25,11 +26,23 @@ export interface LiveSettingsData {
     isLive: boolean;
 }
 
+/** a received live status is current for this long; without one the starts are loaded without it */
+const STATUS_MAX_AGE = 45_000;
+/** starts are loaded this often without a change of the live status: while timing data arrives, otherwise, without a status */
+const REFRESH_ACTIVE = 30_000;
+const REFRESH_IDLE = 60_000;
+const REFRESH_WITHOUT_STATUS = 5_000;
+
+/**
+ * Live view. In live mode the starts of the current heat are loaded when the live status changed (other heat, new timing
+ * data), and rarely in between. Nothing is loaded while the tab is hidden or when the meeting is over.
+ */
 @Component({
     selector: 'sr-livetiming',
     templateUrl: './livetiming.component.html',
     styleUrls: ['./livetiming.component.scss'],
-    imports: [SpinnerComponent, LiveStatusBannerComponent, LivetimingHeaderComponent, PanelComponent, LivetimingTableComponent, NoContentComponent, LivetimingControlsComponent, TranslateModule, RouterLink, MatIcon, BtnComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, SpinnerComponent, LiveStatusBannerComponent, LivetimingHeaderComponent, PanelComponent, LivetimingTableComponent, NoContentComponent, LivetimingControlsComponent, TranslatePipe, RouterLink, MatIcon, BtnComponent]
 })
 export class LivetimingComponent implements OnInit, OnDestroy {
     private routeService = inject(RouteService);
@@ -41,7 +54,8 @@ export class LivetimingComponent implements OnInit, OnDestroy {
     private liveStatusService = inject(LiveStatusService);
 
 
-    liveTimingUpdateInterval: number = 3000;
+    /** how often it is checked whether the starts have to be loaded again */
+    static readonly CHECK_INTERVAL = 3000;
 
     meetingStates = MeetingStates;
 
@@ -68,6 +82,10 @@ export class LivetimingComponent implements OnInit, OnDestroy {
     fetchingHeat: FetchingModel = {fetching: false};
     fetchingEvent: FetchingModel = {fetching: false};
     fetchingStarts: FetchingModel = {fetching: false};
+    /** the starts couldn't be loaded, the page has nothing to show */
+    failed: boolean = false;
+    /** the heat was loaded, but has no starts */
+    noStarts: boolean = false;
 
     liveSettingsData: LiveSettingsData = {isLive: true} as LiveSettingsData;
 
@@ -85,7 +103,11 @@ export class LivetimingComponent implements OnInit, OnDestroy {
         showResultTime: this.heatFinished,
         showMostSignificantTime: this.liveSettingsData.isLive
     } as StartListTileConfig;
-    private interval: any;
+    private cycleSubscription?: Subscription;
+    private lastStatusKey?: string;
+    private lastFetchAt: number = 0;
+    /** timing data is announced just before it is saved: load once more after a change */
+    private fetchAgain: boolean = false;
 
     constructor() {
 
@@ -100,12 +122,10 @@ export class LivetimingComponent implements OnInit, OnDestroy {
         }
 
         const isLive = window.sessionStorage.getItem("livetiming_live") == "1";
-        console.log(isLive);
         this.liveSettingsData.isLive = isLive;
 
         this.route.queryParams
             .subscribe(params => {
-                    console.log(params['live'])
                     if (params && params['live']) {
                         this.liveSettingsData.isLive = true;
                         window.sessionStorage.setItem("livetiming_live", "1");
@@ -127,8 +147,9 @@ export class LivetimingComponent implements OnInit, OnDestroy {
             if (data !== this.meetingId) {
                 this.liveStatusSubscription?.unsubscribe();
                 this.liveStatus = undefined;
+                this.lastStatusKey = undefined;
                 if (data) {
-                    this.liveStatusSubscription = this.liveStatusService.watch(data).subscribe(s => this.liveStatus = s);
+                    this.liveStatusSubscription = this.liveStatusService.watch(data, true).subscribe(s => this.onLiveStatus(s));
                 }
             }
             this.meetingId = data;
@@ -138,19 +159,50 @@ export class LivetimingComponent implements OnInit, OnDestroy {
         })
     }
 
-    startLiveCycle() {
-        if (this.liveSettingsData.isLive) {
-            this.interval = setInterval(() => {
-                console.log("LIVE CYCLE RUNNING: interval: " + this.liveTimingUpdateInterval + " rnd: " + Math.random());
-                this.fetchData();
-            }, this.liveTimingUpdateInterval);
+    onLiveStatus(status: LiveStatusImpl) {
+        this.liveStatus = status;
+        const key = [
+            status.type, status.current?._id, status.current?.start_at, status.current?.finished_at,
+            status.current ? undefined : status.next?._id, status.lastDataAt?.getTime()
+        ].join('|');
+        const changed = this.lastStatusKey !== undefined && this.lastStatusKey !== key;
+        this.lastStatusKey = key;
+        if (changed && this.liveSettingsData.isLive) {
+            this.fetchData();
+            this.fetchAgain = true;
         }
     }
 
-    stopLiveCycle() {
-        if (this.interval) {
-            clearInterval(this.interval);
+    /** the meeting is over, there is nothing live any more */
+    isOver(): boolean {
+        return !!this.meeting?.hasStates([MeetingStates.OVER, MeetingStates.ARCHIVED])
+            || !!this.liveStatus && isLiveOver(this.liveStatus);
+    }
+
+    /** decides whether the starts have to be loaded without a change of the live status */
+    checkLiveCycle(now: number = Date.now()) {
+        if (this.fetchAgain) {
+            this.fetchData();
+            this.fetchAgain = false;
+            return;
         }
+        if (this.isOver()) return;
+        const status = this.liveStatus;
+        const interval = !status || now - status.fetchedAt.getTime() > STATUS_MAX_AGE ? REFRESH_WITHOUT_STATUS
+            : isLiveActive(status) ? REFRESH_ACTIVE : REFRESH_IDLE;
+        if (now - this.lastFetchAt >= interval) this.fetchData();
+    }
+
+    startLiveCycle() {
+        this.stopLiveCycle();
+        this.cycleSubscription = pageVisible$.pipe(
+            switchMap(visible => visible ? timer(LivetimingComponent.CHECK_INTERVAL, LivetimingComponent.CHECK_INTERVAL) : EMPTY)
+        ).subscribe(() => this.checkLiveCycle());
+    }
+
+    stopLiveCycle() {
+        this.cycleSubscription?.unsubscribe();
+        this.fetchAgain = false;
     }
 
     updateLiveCycle() {
@@ -175,6 +227,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
     }
 
     fetchData() {
+        this.lastFetchAt = Date.now();
         this.fetchHeat();
         this.fetchEvent();
     }
@@ -186,6 +239,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
                 this.startService.getCurrentStarts(this.meetingId).subscribe({
                     next: data => {
                         if (data && data.length > 0) {
+                            this.failed = false;
                             this.processStarts(data)
                             this.fetchingHeat.fetching = false;
                         } else {
@@ -198,12 +252,11 @@ export class LivetimingComponent implements OnInit, OnDestroy {
             } else {
                 this.startService.getStartsByMeetingAndEventAndHeat(this.meetingId, this.currentEvent, this.currentHeat).subscribe({
                     next: data => {
-                        this.processStarts(data)
+                        this.failed = false;
+                        this.processStarts(data ?? [])
                         this.fetchingHeat.fetching = false;
                     },
-                    error: _ => {
-                        this.fetchingHeat.fetching = false;
-                    }
+                    error: _ => this.onFetchFailed()
                 })
                 this.fetchHeatAmount();
             }
@@ -231,6 +284,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
                 : of({heat: undefined, starts: [] as Start[]}))
         ).subscribe({
             next: ({heat, starts}) => {
+                this.failed = false;
                 if (heat?.event && heat?.number) {
                     this.currentEvent = heat.event;
                     this.currentHeat = heat.number;
@@ -241,13 +295,22 @@ export class LivetimingComponent implements OnInit, OnDestroy {
                 }
                 this.fetchingHeat.fetching = false;
             },
-            error: _ => {
-                this.fetchingHeat.fetching = false;
-            }
+            error: _ => this.onFetchFailed()
         })
     }
 
+    /** Data that is already shown stays; the live status banner tells how old it is. */
+    onFetchFailed() {
+        this.fetchingHeat.fetching = false;
+        this.failed = !this.heat;
+    }
+
     fetchHeatAmount() {
+        const status = this.liveStatus;
+        if (this.liveSettingsData.isLive && status?.heatCount && status.current?.event === this.currentEvent) {
+            this.heatAmount = status.heatCount; // the live status already has it
+            return;
+        }
         if (this.meetingId) {
             this.fetchingHeat.fetching = true;
             this.heatService.getEventHeatInfo(this.meetingId, this.currentEvent).subscribe({
@@ -265,7 +328,7 @@ export class LivetimingComponent implements OnInit, OnDestroy {
 
     processStarts(starts: Start[]) {
         this.heatFinished = false;
-        this.starts = [];
+        this.noStarts = starts.length === 0;
         const st: StartImpl[] = []
         const ls: StartImpl[] = [];
 
@@ -339,13 +402,13 @@ export class LivetimingComponent implements OnInit, OnDestroy {
     }
 
     fetchEvent() {
+        if (this.event.event?.number === this.currentEvent && this.event.event?.meeting === this.meetingId) return; // already shown
         if (this.meeting && this.meeting.meet_id) {
             this.fetchingEvent.fetching = true;
             this.eventService.getCachedEventByMeetingAndNumberForLivetiming(this.meeting.meet_id, this.currentEvent).subscribe({
                 next: data => {
                     if (data) {
                         this.event = data;
-                        console.log(this.event)
                         if (!this.event || !this.event.event || !this.event.event.number) {
                             if (this.event.next_event && this.event.next_event.number) {
                                 this.currentEvent = this.event.next_event.number
@@ -424,10 +487,8 @@ export class LivetimingComponent implements OnInit, OnDestroy {
     }
 
     nextEvent() {
-        //console.log("current event: " + this.currentEvent);
         if (this.event.next_event.number) // absent (0) = no next event
             this.currentEvent = this.event.next_event.number;
-        //console.log("switch event to: " + this.currentEvent);
     }
 
     prevEvent() {

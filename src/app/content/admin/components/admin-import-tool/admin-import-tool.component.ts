@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatDialog} from "@angular/material/dialog";
 import {AdminImportTextDialogComponent} from "./admin-import-text-dialog.component";
@@ -6,7 +6,7 @@ import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.componen
 import {MatIcon} from '@angular/material/icon';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {EventService, FileService, MeetingImpl, MeetingEvent, ImportFileRequest, ImportFileService} from '@swimresults/angular';
 
 interface FileList {
@@ -20,7 +20,8 @@ interface FileList {
     selector: 'sr-admin-import-tool',
     templateUrl: './admin-import-tool.component.html',
     styleUrls: ['./admin-import-tool.component.scss'],
-    imports: [BtnComponent, MatIcon, PanelComponent, ReactiveFormsModule, MatRadioGroup, MatRadioButton, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [BtnComponent, MatIcon, PanelComponent, ReactiveFormsModule, MatRadioGroup, MatRadioButton, TranslatePipe]
 })
 export class AdminImportToolComponent implements OnInit {
     private eventService = inject(EventService);
@@ -101,7 +102,6 @@ export class AdminImportToolComponent implements OnInit {
         if (!this.meetingId) return;
         this.runningImport = true;
 
-        console.log("starting import...");
 
         const excludes: number[] = [];
         if (this.importForm.value.exclude) {
@@ -133,8 +133,6 @@ export class AdminImportToolComponent implements OnInit {
         if (this.importForm.value.fileType === 'pdf_txt') {
             this.importService.readToPdfBeforeImport(data).subscribe({
                 next: (newData => {
-                    console.log("successfully send pdf to text for '" + this.importForm.value.url + "'")
-                    console.log(newData.text)
 
                     const dialogRef = this.dialog.open(AdminImportTextDialogComponent, {
                         data: newData,
@@ -142,11 +140,9 @@ export class AdminImportToolComponent implements OnInit {
                     });
 
                     dialogRef.afterClosed().subscribe(result => {
-                        console.log('The dialog was closed');
 
                         this.importService.importFile(result).subscribe({
                             next: (_ => {
-                                console.log("successfully send import for text")
                                 this.runningImport = false;
                             }),
                             error: err => {
@@ -164,7 +160,6 @@ export class AdminImportToolComponent implements OnInit {
         } else {
             this.importService.importFile(data).subscribe({
                 next: (_ => {
-                    console.log("successfully send import for '" + this.importForm.value.url + "'")
                     this.runningImport = false;
                 }),
                 error: err => {

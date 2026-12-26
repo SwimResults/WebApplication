@@ -1,5 +1,5 @@
 @if (meeting) {
-  <sr-btn class="refresh-btn" (btnClick)="fetchLists()"><mat-icon>refresh</mat-icon></sr-btn>
+  <sr-btn class="refresh-btn" (btnClick)="fetchLists()" label="Neu laden"><mat-icon>refresh</mat-icon></sr-btn>
     @if (!parts || parts.length <= 0) {
         <sr-no-content>
             {{ 'EVENT.LIST.NO_EVENTS_MESSAGE' | translate }}
@@ -40,7 +40,7 @@
                                           <mat-icon *ngIf="heat.getFinishedAtTime() !== '0:00'">check_circle</mat-icon>
                                         </div-->
                                         <sr-icon-btn layout="no-background" class="show-heat"
-                                                     (btnClick)="onShowHeat(heat)">
+                                                     (btnClick)="onShowHeat(heat)" label="Lauf anzeigen">
                                             <mat-icon>loupe</mat-icon>
                                         </sr-icon-btn>
                                     </div>

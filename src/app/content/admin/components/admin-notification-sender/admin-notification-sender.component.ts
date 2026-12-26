@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
 import {NotificationService, MeetingNotification} from '@swimresults/angular';
@@ -7,6 +7,7 @@ import {NotificationService, MeetingNotification} from '@swimresults/angular';
     selector: 'sr-admin-notification-sender',
     templateUrl: './admin-notification-sender.component.html',
     styleUrl: './admin-notification-sender.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, BtnComponent]
 })
 export class AdminNotificationSenderComponent {

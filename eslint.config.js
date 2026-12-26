@@ -17,6 +17,8 @@ module.exports = tseslint.config(
             "@angular-eslint/template/click-events-have-key-events": "off",
             "@angular-eslint/template/interactive-supports-focus": "off",
             "@angular-eslint/prefer-standalone": "off",
+            // the components were written for the former default; changing them one by one is a separate task
+            "@angular-eslint/prefer-on-push-component-change-detection": "off",
             "@typescript-eslint/no-explicit-any": "off",
             "@typescript-eslint/no-inferrable-types": "off",
             "@angular-eslint/directive-selector": [
@@ -35,6 +37,7 @@ module.exports = tseslint.config(
                     style: "kebab-case",
                 },
             ],
+            "no-console": ["error", {allow: ["warn", "error"]}],
             "no-unused-vars": "off",
             "@typescript-eslint/no-unused-vars": [
                 "error",

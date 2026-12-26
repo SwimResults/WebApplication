@@ -3,8 +3,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {WidgetWeblinksSmallComponent} from './widget-weblinks-small.component';
 
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../../app.routes";
 
@@ -15,8 +14,8 @@ describe('WidgetWeblinksSmallComponent', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [
-                TranslateModule.forRoot(), WidgetWeblinksSmallComponent],
-            providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+                WidgetWeblinksSmallComponent],
+            providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
         })
             .compileComponents();
 

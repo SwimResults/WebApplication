@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {TranslateService} from "@ngx-translate/core";
 import {fileTypes} from "../../../../core/constant/file-types.constant";
 import {FileIconComponent} from '../../../../shared/elements/file-icon/file-icon.component';
@@ -10,6 +10,7 @@ import {StorageFile} from '@swimresults/angular';
     selector: 'sr-file-list-tile',
     templateUrl: './file-list-tile.component.html',
     styleUrls: ['./file-list-tile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FileIconComponent, BadgeComponent, MatIcon]
 })
 export class FileListTileComponent implements OnInit {

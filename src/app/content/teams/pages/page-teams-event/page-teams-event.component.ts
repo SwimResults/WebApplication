@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {TeamListViewComponent} from '../../components';
@@ -8,6 +8,7 @@ import {Meeting} from '@swimresults/angular';
     selector: 'sr-page-teams-event',
     templateUrl: './page-teams-event.component.html',
     styleUrls: ['./page-teams-event.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TeamListViewComponent]
 })
 export class PageTeamsEventComponent implements OnDestroy {

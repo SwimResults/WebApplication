@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, Input, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {ComponentClass, widgetComponents} from "../widgets/widgets";
 import {WidgetDirective} from "../../../core/directive/widget.directive";
 import {Widget} from '@swimresults/angular';
@@ -7,6 +7,7 @@ import {Widget} from '@swimresults/angular';
     selector: 'sr-widget-tile',
     templateUrl: './widget-tile.component.html',
     styleUrls: ['./widget-tile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [WidgetDirective]
 })
 export class WidgetTileComponent implements OnInit {

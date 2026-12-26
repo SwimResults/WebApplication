@@ -11,8 +11,7 @@ on:
   workflow_dispatch:
 
 env:
-  NODE_VERSION: 20.x
-  CLI_VERSION: 20.0.2
+  NODE_VERSION: 24.x
 
   # Use docker.io for Docker Hub if empty
   REGISTRY: ghcr.io
@@ -20,18 +19,6 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  install:
-    runs-on: ubuntu-latest
-
-    steps:
-    - uses: actions/checkout@v3
-    - name: Use Node.js ${{ env.NODE_VERSION }}
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ env.NODE_VERSION }}
-        cache: 'npm'
-    - run: npm install
-
   test:
     runs-on: ubuntu-latest
 
@@ -39,16 +26,14 @@ jobs:
       matrix:
         Test: [Test,Lint]
 
-    needs: install
-
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Test (${{ matrix.Test }})
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ env.NODE_VERSION }}
         cache: 'npm'
-    - run: npm link @angular/cli@${{ env.CLI_VERSION }}
+    - run: npm ci --no-audit --no-fund
     - if: ${{ matrix.Test == 'Lint' }}
       run: npm run test:lint
     - if: ${{ matrix.Test == 'Test' }}
@@ -61,17 +46,17 @@ jobs:
     if: github.event_name != 'pull_request'
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Use Node.js ${{ env.NODE_VERSION }}
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ env.NODE_VERSION }}
         cache: 'npm'
 
-    -   run: npm link @angular/cli@${{ env.CLI_VERSION }}
-    -   run: npm run build:${GITHUB_REF##*/}
+    - run: npm ci --no-audit --no-fund
+    - run: npm run build:${GITHUB_REF##*/}
     - name: Cache build output
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v6
       env:
         cache-name: cache-dist
       with:
@@ -83,25 +68,17 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     steps:
-    - uses: actions/checkout@v3
-
-    # Install the cosign tool except on PR
-    # https://github.com/sigstore/cosign-installer
-    - name: Install cosign
-      if: github.event_name != 'pull_request'
-      uses: sigstore/cosign-installer@v3.1.1
-      with:
-        cosign-release: 'v2.1.1'
+    - uses: actions/checkout@v7
 
     # Workaround: https://github.com/docker/build-push-action/issues/461
     - name: Setup Docker buildx
-      uses: docker/setup-buildx-action@79abd3f86f79a9d68a23c75a09a9a85889262adf
+      uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
     # Login against a Docker registry except on PR
     # https://github.com/docker/login-action
     - name: Log into registry ${{ env.REGISTRY }}
       if: github.event_name != 'pull_request'
-      uses: docker/login-action@28218f9b04b4f3f62068d7b6ce6ca5b26e35336c
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
       with:
         registry: ${{ env.REGISTRY }}
         username: ${{ github.actor }}
@@ -111,13 +88,13 @@ jobs:
     # https://github.com/docker/metadata-action
     - name: Extract Docker metadata
       id: meta
-      uses: docker/metadata-action@98669ae865ea3cffbcbaa878cf57c20bbf1c6c38
+      uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
       with:
         images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
 
     - name: Use cached build output
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       env:
         cache-name: cache-dist
       with:
@@ -128,7 +105,7 @@ jobs:
     # https://github.com/docker/build-push-action
     - name: Build and push Docker image
       id: build-and-push
-      uses: docker/build-push-action@ac9327eae2b366085ac7f6a2d02df8aa8ead720a
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
       with:
         context: .
         push: ${{ github.event_name != 'pull_request' }}

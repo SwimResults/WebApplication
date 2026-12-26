@@ -1,13 +1,14 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {ListViewComponent} from '../../../../shared/elements/list/list-view/list-view.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {IListTile, Athlete, AthleteService, UserService, RefreshListRequest, FetchingModel, ListConfig, User, UserAthleteListTile} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-settings-user-athlete',
     templateUrl: './settings-user-athlete.component.html',
     styleUrls: ['./settings-user-athlete.component.scss'],
-    imports: [ListViewComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ListViewComponent, TranslatePipe]
 })
 export class SettingsUserAthleteComponent implements OnInit {
     private athleteService = inject(AthleteService);
@@ -31,7 +32,6 @@ export class SettingsUserAthleteComponent implements OnInit {
 
     fetchUser() {
         this.userService.getUser().subscribe(data => {
-            console.log("fetching athlete for user: " + data.keycloak_id);
             this.user = data;
             if (this.user && this.user.own_athlete_id) {
                 this.athleteService.getAthleteById(this.user.own_athlete_id).subscribe(data => {

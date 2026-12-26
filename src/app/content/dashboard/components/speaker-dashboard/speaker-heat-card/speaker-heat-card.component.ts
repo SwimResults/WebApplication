@@ -1,5 +1,5 @@
-import {Component, input} from '@angular/core';
-import {TranslateModule} from '@ngx-translate/core';
+import {Component, input, ChangeDetectionStrategy} from '@angular/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
 import {PanelComponent} from '../../../../../shared/elements/panel/panel.component';
 import {HeatTimesComponent} from '../../../../../shared/elements/heat-times/heat-times.component';
@@ -13,7 +13,8 @@ import {SpeakerHeat} from '../speaker-heat';
     selector: 'sr-speaker-heat-card',
     templateUrl: './speaker-heat-card.component.html',
     styleUrl: './speaker-heat-card.component.scss',
-    imports: [TranslateModule, MatIcon, PanelComponent, HeatTimesComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TranslatePipe, MatIcon, PanelComponent, HeatTimesComponent]
 })
 export class SpeakerHeatCardComponent {
     readonly cardTitle = input.required<string>();

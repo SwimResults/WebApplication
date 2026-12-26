@@ -1,13 +1,14 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {RouterLink, RouterLinkActive} from '@angular/router';
 import {MatIcon} from '@angular/material/icon';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'sr-nav-link',
     templateUrl: './nav-link.component.html',
     styleUrls: ['./nav-link.component.scss'],
-    imports: [RouterLinkActive, RouterLink, MatIcon, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLinkActive, RouterLink, MatIcon, TranslatePipe]
 })
 export class NavLinkComponent {
   @Input() icon: string = "link";

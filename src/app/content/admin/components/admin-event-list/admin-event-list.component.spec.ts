@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AdminEventListComponent } from './admin-event-list.component';
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('AdminEventListToolComponent', () => {
   let component: AdminEventListComponent;
@@ -11,7 +11,7 @@ describe('AdminEventListToolComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
         imports: [AdminEventListComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 

@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FileType, fileTypes} from "../../../core/constant/file-types.constant";
 import {IconPanelComponent} from '../icon-panel/icon-panel.component';
 
@@ -6,6 +6,7 @@ import {IconPanelComponent} from '../icon-panel/icon-panel.component';
     selector: 'sr-file-icon',
     templateUrl: './file-icon.component.html',
     styleUrls: ['./file-icon.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [IconPanelComponent]
 })
 export class FileIconComponent implements OnInit {

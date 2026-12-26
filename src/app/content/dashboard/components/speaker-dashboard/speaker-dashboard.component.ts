@@ -1,7 +1,7 @@
-import {Component, computed, inject, signal} from '@angular/core';
+import {Component, computed, inject, signal, ChangeDetectionStrategy} from '@angular/core';
 import {takeUntilDestroyed, toObservable} from '@angular/core/rxjs-interop';
 import {EMPTY, Observable, catchError, distinctUntilChanged, map, merge, of, switchMap, timer} from 'rxjs';
-import {TranslateModule, TranslateService} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
 import {
     EventService,
@@ -40,7 +40,8 @@ function widget(content: string, size: string): Widget {
     selector: 'sr-speaker-dashboard',
     templateUrl: './speaker-dashboard.component.html',
     styleUrl: './speaker-dashboard.component.scss',
-    imports: [TranslateModule, MatIcon, WidgetContainerComponent, LivetimingComponent, StartListComponent, BtnComponent,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TranslatePipe, MatIcon, WidgetContainerComponent, LivetimingComponent, StartListComponent, BtnComponent,
         IconBtnComponent, NoContentComponent, SpeakerHeatCardComponent, SpeakerHeatListComponent]
 })
 export class SpeakerDashboardComponent {

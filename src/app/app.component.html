@@ -12,7 +12,12 @@
     <div class="sidebar-hider" (click)="hideSidebar()"></div>
     <sr-header></sr-header>
     <div class="content">
-        <router-outlet></router-outlet>
+        @if (meetingError | async; as error) {
+            <sr-load-error [notFound]="error === 'NOT_FOUND'" (retry)="retryMeeting()"></sr-load-error>
+        }
+        <div [hidden]="meetingError | async">
+            <router-outlet></router-outlet>
+        </div>
 
         <div class="footer">
             <img class="footer-logo" src="assets/logo.svg" alt="SwimResults logo">

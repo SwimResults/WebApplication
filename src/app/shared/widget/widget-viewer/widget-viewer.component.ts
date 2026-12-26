@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {WidgetContainerComponent} from '../widget-container/widget-container.component';
 import {WidgetContainer} from '@swimresults/angular';
 
@@ -6,6 +6,7 @@ import {WidgetContainer} from '@swimresults/angular';
     selector: 'sr-widget-viewer',
     templateUrl: './widget-viewer.component.html',
     styleUrls: ['./widget-viewer.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [WidgetContainerComponent]
 })
 export class WidgetViewerComponent {

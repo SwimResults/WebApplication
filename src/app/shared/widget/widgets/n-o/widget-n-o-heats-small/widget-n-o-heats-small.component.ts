@@ -1,16 +1,17 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {WidgetNOSmallComponent} from "../widget-n-o-small.component";
 import {RouteService} from "../../../../../core/service/route.service";
 import {SpinnerComponent} from '../../../../elements/spinner/spinner.component';
 import {WidgetTitleComponent} from '../../../widget-title/widget-title.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {HeatService} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-widget-n-o-heats-small',
     templateUrl: './../widget-n-o-small.component.html',
     styleUrls: ['./widget-n-o-heats-small.component.scss', './../widget-n-o-small.component.scss'],
-    imports: [SpinnerComponent, WidgetTitleComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [SpinnerComponent, WidgetTitleComponent, TranslatePipe]
 })
 export class WidgetNOHeatsSmallComponent extends WidgetNOSmallComponent {
     private heatService = inject(HeatService);

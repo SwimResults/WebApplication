@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
 import { UserDataService } from './user-data.service';
-import {provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from "@angular/common/http";
 import {provideHttpClientTesting} from "@angular/common/http/testing";
 import {OAuthModule} from "angular-oauth2-oidc";
 
@@ -11,7 +11,7 @@ describe('UserDataService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
         imports: [OAuthModule.forRoot()],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
     });
     service = TestBed.inject(UserDataService);
   });

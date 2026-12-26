@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {Observable} from "rxjs";
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
@@ -7,14 +7,15 @@ import {PanelComponent} from '../../../../shared/elements/panel/panel.component'
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {StartListComponent} from '../../../starts';
 import {NoContentComponent} from '../../../../shared/elements/no-content/no-content.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {Start, Heat, HeatImpl, FetchingModel, StartListTileConfig, EventService, HeatService, StartService, MeetingEvent, EasyWkService} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-admin-heat-tool',
     templateUrl: './admin-heat-tool.component.html',
     styleUrls: ['./admin-heat-tool.component.scss'],
-    imports: [ReactiveFormsModule, BtnComponent, MatIcon, PanelComponent, SpinnerComponent, StartListComponent, NoContentComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ReactiveFormsModule, BtnComponent, MatIcon, PanelComponent, SpinnerComponent, StartListComponent, NoContentComponent, TranslatePipe]
 })
 export class AdminHeatToolComponent implements OnInit {
   private startService = inject(StartService);
@@ -103,8 +104,6 @@ export class AdminHeatToolComponent implements OnInit {
     if (!this.meetingId) return;
     this.fetchingStarts.fetching = true;
     this.startService.getStartsByMeetingAndEventAndHeat(this.meetingId, this.currentEvent, this.currentHeat).subscribe(data => {
-      console.log("fetched:")
-      console.log(data)
       if (data) {
         if (data.length > 0) {
           this.heat = new HeatImpl(data[0].heat);
@@ -228,7 +227,6 @@ export class AdminHeatToolComponent implements OnInit {
 
       time += ":00.000Z";
 
-      console.log(time);
 
       this.heatService.updateHeatTime(this.heat._id, tt, time).subscribe({
         next: (_ => {
@@ -247,7 +245,6 @@ export class AdminHeatToolComponent implements OnInit {
     const meters = this.resultForm.value.meters;
     const finished = this.resultForm.value.finished;
 
-    console.log(finished);
 
     result = result.replaceAll(":", "");
     result = result.replaceAll(",", "");

@@ -1,11 +1,12 @@
-import { Component, Input, inject } from '@angular/core';
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 
 @Component({
     selector: 'sr-no-content',
     templateUrl: './no-content.component.html',
     styleUrls: ['./no-content.component.scss'],
-    imports: [TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TranslatePipe]
 })
 export class NoContentComponent {
   private translateService = inject(TranslateService);

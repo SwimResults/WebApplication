@@ -1,16 +1,17 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../../core/service/route.service";
 import {MatIcon} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MeetingImpl, Team, TeamService} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-widget-meeting-large',
     templateUrl: './widget-meeting-large.component.html',
     styleUrls: ['./../widget-meeting.component.scss'],
-    imports: [MatIcon, RouterLink, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatIcon, RouterLink, TranslatePipe]
 })
 export class WidgetMeetingLargeComponent implements OnDestroy {
   private routeService = inject(RouteService);

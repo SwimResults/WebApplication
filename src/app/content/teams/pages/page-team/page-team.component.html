@@ -1,7 +1,10 @@
 @if (fetchingTeam.fetching) {
     <sr-spinner></sr-spinner>
 }
-@if (!fetchingTeam.fetching) {
+@if (error) {
+    <sr-load-error [notFound]="error === 'NOT_FOUND'" (retry)="fetchTeam()"></sr-load-error>
+}
+@if (!fetchingTeam.fetching && !error) {
   <sr-team-profile-intro [team]="team"></sr-team-profile-intro>
     @if (team.address && team.address.city || team.website) {
         <div class="team-info">
@@ -65,6 +68,7 @@
     <sr-list-view
       [data]="listAthletes"
       [fetching]="fetchingAthletes"
+      [failed]="athletesFailed"
       (refreshData)="fetchAthletes($event)"
     ></sr-list-view>
     }

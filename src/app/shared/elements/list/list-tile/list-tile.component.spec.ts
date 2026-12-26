@@ -3,7 +3,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {ListTileComponent} from './list-tile.component';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
 
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../app.routes";
 import {OAuthModule} from "angular-oauth2-oidc";
@@ -18,7 +18,7 @@ describe('ListTileComponent', () => {
             ListTileComponent,
             OAuthModule.forRoot()
         ],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
 })
     .compileComponents();
 

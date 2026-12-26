@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import {
     MAT_DIALOG_DATA,
@@ -9,7 +9,7 @@ import {
     MatDialogTitle
 } from "@angular/material/dialog";
 import {MatButtonModule} from "@angular/material/button";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {MatInputModule} from "@angular/material/input";
 import {FormsModule} from "@angular/forms";
 import {SnackBarService} from "../../../../core/service/ui/snack-bar.service";
@@ -23,8 +23,9 @@ export interface ReportSubmissionDialogData {
 
 @Component({
     selector: 'sr-report-submission-dialog',
-    imports: [MatDialogTitle, MatDialogContent, MatDialogActions, MatDialogClose, MatButtonModule, TranslateModule, MatInputModule, FormsModule],
+    imports: [MatDialogTitle, MatDialogContent, MatDialogActions, MatDialogClose, MatButtonModule, TranslatePipe, MatInputModule, FormsModule],
     templateUrl: './report-submission-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './report-submission-dialog.component.scss'
 })
 export class ReportSubmissionDialogComponent {
@@ -52,8 +53,7 @@ export class ReportSubmissionDialogComponent {
                 this.snackBarService.openAndTranslate("REPORT.DIALOG.SUBMIT.SUCCESS_MESSAGE");
                 this.dialogRef.close();
             },
-            error: err => {
-                console.log(err);
+            error: _ => {
                 this.snackBarService.openAndTranslate("REPORT.DIALOG.SUBMIT.FAILURE_MESSAGE");
             }
         })

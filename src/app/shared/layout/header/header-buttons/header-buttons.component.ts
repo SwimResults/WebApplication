@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import {TranslatePipe} from "@ngx-translate/core";
 import {SidebarMenuService} from "../../../../core/service/sidebar-menu.service";
+import {LanguageService} from "../../../../core/service/language.service";
 import {AuthService} from "../../../../core/service/auth.service";
 import {OAuthService} from "angular-oauth2-oidc";
 import {MatMenu, MatMenuTrigger} from '@angular/material/menu';
@@ -15,10 +16,11 @@ import {ReportDialogService} from "../../../../core/service/report-dialog.servic
     selector: 'sr-header-buttons',
     templateUrl: './header-buttons.component.html',
     styleUrls: ['./header-buttons.component.scss'],
-    imports: [MatMenuTrigger, MatIcon, MatMenu, MatDivider, IsAdminDirective, RouterLink, IsAuthedDirective, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatMenuTrigger, MatIcon, MatMenu, MatDivider, IsAdminDirective, RouterLink, IsAuthedDirective, TranslatePipe]
 })
 export class HeaderButtonsComponent {
-  private translateService = inject(TranslateService);
+  private languageService = inject(LanguageService);
   private menuService = inject(SidebarMenuService);
   private authService = inject(AuthService);
   private oAuthService = inject(OAuthService);
@@ -35,8 +37,7 @@ export class HeaderButtonsComponent {
   }
 
   changeLocale(lang: string) {
-    this.translateService.use(lang);
-    window.localStorage.setItem("language", lang);
+    this.languageService.change(lang);
   }
 
   showMenu() {

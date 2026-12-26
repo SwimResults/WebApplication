@@ -1,9 +1,9 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {IsAuthedDirective} from '../../../../core/directive/is-authed.directive';
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {ReportDialogService} from "../../../../core/service/report-dialog.service";
 import {MatIcon} from "@angular/material/icon";
 import {Athlete, UserService, User, UserReportSubjectType} from '@swimresults/angular';
@@ -12,12 +12,13 @@ import {Athlete, UserService, User, UserReportSubjectType} from '@swimresults/an
     selector: 'sr-athlete-profile-intro',
     templateUrl: './athlete-profile-intro.component.html',
     styleUrls: ['./athlete-profile-intro.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         RouterLink,
         IsAuthedDirective,
         BtnComponent,
         SpinnerComponent,
-        TranslateModule,
+        TranslatePipe,
         MatIcon
     ]
 })
@@ -52,7 +53,6 @@ export class AthleteProfileIntroComponent implements OnInit {
     }
 
     updateFollowingState(user: User) {
-        console.log("checking following for: " + this.athlete._id);
         if (user.following) {
             for (const follower of user.following) {
                 if (this.athlete._id == follower.athlete_id) {

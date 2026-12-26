@@ -1,10 +1,11 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {MatProgressSpinner} from '@angular/material/progress-spinner';
 
 @Component({
     selector: 'sr-spinner',
     templateUrl: './spinner.component.html',
     styleUrls: ['./spinner.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatProgressSpinner]
 })
 export class SpinnerComponent {

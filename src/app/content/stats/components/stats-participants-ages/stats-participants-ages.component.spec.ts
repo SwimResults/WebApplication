@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import {TranslateService} from '@ngx-translate/core';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 import { StatsParticipantsAgesComponent } from './stats-participants-ages.component';
@@ -14,16 +14,14 @@ describe('StatsParticipantsAgesComponent', () => {
   let translateService: TranslateService;
 
   beforeEach(async () => {
-    startServiceSpy = jasmine.createSpyObj<StartService>('StartService', ['getStartsByMeeting']);
-    startServiceSpy.getStartsByMeeting.and.returnValue(of([
-      { athlete_year: 2001, athlete: 'athlete-a' },
-      { athlete_year: 2001, athlete: 'athlete-a' },
-      { athlete_year: 2001, athlete: 'athlete-b' },
-      { athlete_year: 2002, athlete: 'athlete-c' }
-    ] as any));
+    startServiceSpy = jasmine.createSpyObj<StartService>('StartService', ['getStartStatsByMeeting']);
+    startServiceSpy.getStartStatsByMeeting.and.returnValue(of([
+      {year: 2002, genders: [{gender: 'FEMALE', amount: 1}, {gender: 'MALE', amount: 0}]},
+      {year: 2001, genders: [{gender: 'FEMALE', amount: 2}, {gender: 'MALE', amount: 3}]}
+    ]));
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), MatProgressBarModule, StatsParticipantsAgesComponent],
+      imports: [MatProgressBarModule, StatsParticipantsAgesComponent],
       providers: [
         {
           provide: RouteService,
@@ -60,5 +58,14 @@ describe('StatsParticipantsAgesComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('shows the years in order with their totals', () => {
+    const rows = [...fixture.nativeElement.querySelectorAll('tbody tr, tfoot tr')] as HTMLElement[];
+    expect(rows.map(row => [...row.children].map(cell => cell.textContent?.trim()))).toEqual([
+      ['2001', '2', '3', '5'],
+      ['2002', '1', '0', '1'],
+      ['Summe', '3', '3', '6'],
+    ]);
   });
 });

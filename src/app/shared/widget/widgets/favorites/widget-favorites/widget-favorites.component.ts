@@ -1,18 +1,19 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../../core/service/route.service";
 import {WidgetTitleComponent} from '../../../widget-title/widget-title.component';
 import {WidgetLoginRequiredComponent} from '../../../widget-login-required/widget-login-required.component';
 import {WidgetInfoTextComponent} from '../../../widget-info-text/widget-info-text.component';
 import {RouterLink} from '@angular/router';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {FetchingModel, Athlete, AthleteService, UserService} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-widget-favorites',
     templateUrl: './widget-favorites.component.html',
     styleUrls: ['./widget-favorites.component.scss'],
-    imports: [WidgetTitleComponent, WidgetLoginRequiredComponent, WidgetInfoTextComponent, RouterLink, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [WidgetTitleComponent, WidgetLoginRequiredComponent, WidgetInfoTextComponent, RouterLink, TranslatePipe]
 })
 export class WidgetFavoritesComponent implements OnInit, OnDestroy {
     private userService = inject(UserService);

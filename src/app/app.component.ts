@@ -1,6 +1,8 @@
-import {Component, inject, OnDestroy} from '@angular/core';
+import {Component, inject, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
 import {TranslateService} from "@ngx-translate/core";
-import {environment} from 'src/environments/environment';
+import {LanguageService} from "./core/service/language.service";
+import {LoadErrorComponent} from "./shared/elements/load-error/load-error.component";
+import {environment} from '../environments/environment';
 import {SidebarMenuService} from "./core/service/sidebar-menu.service";
 import {Subscription} from "rxjs";
 import {RouteService} from "./core/service/route.service";
@@ -8,7 +10,7 @@ import {SidebarComponent} from './shared/layout/sidebar/sidebar.component';
 import {HeaderComponent} from './shared/layout/header/header.component';
 import {RouterOutlet} from '@angular/router';
 import {LiveBarComponent} from './shared/layout/live-bar/live-bar.component';
-import {UpperCasePipe} from '@angular/common';
+import {AsyncPipe, UpperCasePipe} from '@angular/common';
 import {Meta, Title} from "@angular/platform-browser";
 import {MeetingImpl, MeetingStates} from '@swimresults/angular';
 
@@ -16,12 +18,14 @@ import {MeetingImpl, MeetingStates} from '@swimresults/angular';
     selector: 'sr-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
-    imports: [SidebarComponent, HeaderComponent, RouterOutlet, LiveBarComponent, UpperCasePipe]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, AsyncPipe, SidebarComponent, HeaderComponent, RouterOutlet, LiveBarComponent, UpperCasePipe]
 })
 export class AppComponent implements OnDestroy {
     private translateService = inject(TranslateService);
     private menuService = inject(SidebarMenuService);
     private routeService = inject(RouteService);
+    private languageService = inject(LanguageService);
     private headerTitle = inject(Title);
     private headerMeta = inject(Meta);
 
@@ -29,6 +33,8 @@ export class AppComponent implements OnDestroy {
     meetingId?: string;
     meetingSubscription: Subscription;
     meetingIdSubscription: Subscription;
+
+    meetingError = this.routeService.meetingError;
 
     title = 'swimresults';
 
@@ -48,12 +54,7 @@ export class AppComponent implements OnDestroy {
             this.build = r;
         });
 
-        let lang = window.localStorage.getItem("language");
-        if (!lang) {
-            //lang = navigator.language;
-            lang = "de";
-        }
-        this.translateService.use(lang);
+        this.languageService.init();
 
         this.menuService.viewType.subscribe(data => {
             this.sidebarState = data;
@@ -114,6 +115,10 @@ export class AppComponent implements OnDestroy {
     async fetchBuild() {
         const response = await fetch("assets/release.txt");
         return await response.text();
+    }
+
+    retryMeeting() {
+        this.routeService.retryMeeting();
     }
 
     toggleBuild() {

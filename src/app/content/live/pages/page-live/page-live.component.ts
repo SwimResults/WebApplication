@@ -1,17 +1,18 @@
-import { Component, ElementRef, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import {RouteService} from "../../../../core/service/route.service";
 import {Subscription} from "rxjs";
 import {LivetimingComponent} from '../../components';
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
 import {MatIcon} from '@angular/material/icon';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MeetingImpl, MeetingStates} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-page-live',
     templateUrl: './page-live.component.html',
     styleUrls: ['./page-live.component.scss'],
-    imports: [LivetimingComponent, BtnComponent, MatIcon, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LivetimingComponent, BtnComponent, MatIcon, TranslatePipe]
 })
 export class PageLiveComponent implements OnDestroy {
     private routeService = inject(RouteService);

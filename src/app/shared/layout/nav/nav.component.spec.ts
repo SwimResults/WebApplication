@@ -4,8 +4,7 @@ import {NavComponent} from './nav.component';
 import {MatIconModule} from "@angular/material/icon";
 
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../app.routes";
 
@@ -17,8 +16,8 @@ describe('NavComponent', () => {
         await TestBed.configureTestingModule({
             imports: [
                 MatIconModule,
-                TranslateModule.forRoot(), NavComponent],
-            providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+                NavComponent],
+            providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
         })
             .compileComponents();
 

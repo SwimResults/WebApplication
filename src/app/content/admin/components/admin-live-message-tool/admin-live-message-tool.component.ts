@@ -1,4 +1,4 @@
-import {Component, Input, OnChanges, inject} from '@angular/core';
+import {Component, Input, OnChanges, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, ReactiveFormsModule, Validators} from "@angular/forms";
 import {MatIcon} from '@angular/material/icon';
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
@@ -9,6 +9,7 @@ import {LiveMessageMode, LiveService, LiveStatusImpl} from '@swimresults/angular
     selector: 'sr-admin-live-message-tool',
     templateUrl: './admin-live-message-tool.component.html',
     styleUrls: ['./admin-live-message-tool.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, BtnComponent, MatIcon]
 })
 export class AdminLiveMessageToolComponent implements OnChanges {

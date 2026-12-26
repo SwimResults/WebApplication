@@ -1,9 +1,9 @@
-import {Component, Input, OnChanges, OnDestroy, inject} from '@angular/core';
+import {Component, Input, OnChanges, OnDestroy, inject, ChangeDetectionStrategy} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {Subscription} from "rxjs";
 import {HeatTimesComponent} from '../../elements/heat-times/heat-times.component';
 import {IconPanelComponent} from '../../elements/icon-panel/icon-panel.component';
-import {TranslateModule, TranslateService} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {MatIcon} from "@angular/material/icon";
 import {LiveStatusImpl} from '@swimresults/angular';
 import {LiveStatusService} from "../../../core/service/live-status.service";
@@ -13,7 +13,8 @@ import {LiveText, liveStatusText} from "../../live/live-status-text";
     selector: 'sr-live-bar',
     templateUrl: './live-bar.component.html',
     styleUrls: ['./live-bar.component.scss'],
-    imports: [RouterLink, HeatTimesComponent, IconPanelComponent, TranslateModule, MatIcon]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink, HeatTimesComponent, IconPanelComponent, TranslatePipe, MatIcon]
 })
 export class LiveBarComponent implements OnChanges, OnDestroy {
     private liveStatusService = inject(LiveStatusService);
@@ -32,7 +33,7 @@ export class LiveBarComponent implements OnChanges, OnDestroy {
         if (!this.meetingId) return;
         this.subscription = this.liveStatusService.watch(this.meetingId).subscribe(status => {
             this.status = status;
-            this.statusText = liveStatusText(status, this.translateService.currentLang);
+            this.statusText = liveStatusText(status, this.translateService.currentLang() ?? undefined);
         });
     }
 

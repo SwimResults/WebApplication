@@ -1,7 +1,10 @@
 @if (fetchingFiles.fetching) {
     <sr-spinner></sr-spinner>
 }
-@if (!fetchingFiles.fetching) {
+@if (failed) {
+    <sr-load-error (retry)="fetchFiles()"></sr-load-error>
+}
+@if (!fetchingFiles.fetching && !failed) {
     <div>
         @if (files && files.length > 0) {
             <sr-panel>

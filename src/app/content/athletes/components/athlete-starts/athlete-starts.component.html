@@ -1,4 +1,6 @@
-@if (meetingId === undefined && startByMeeting) {
+@if (failed) {
+    <sr-load-error (retry)="fetchStarts()"></sr-load-error>
+} @else if (meetingId === undefined && startByMeeting) {
     @for (entry of startByMeeting; track entry) {
         <sr-panel class="heat-starts" [panelTitle]="entry[0]">
             <sr-start-list

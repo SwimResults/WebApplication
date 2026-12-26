@@ -25,7 +25,14 @@
             [hasNextEvent]="event.next_event && event.next_event.number !== undefined"
             [heatAmount]="heatAmount"
         ></sr-livetiming-controls>
-        @if (event && event.event) {
+        @if (failed) {
+            <sr-load-error (retry)="fetchData()"></sr-load-error>
+        } @else if (noStarts && isOver()) {
+            <sr-no-content>
+                <p>{{ 'LIVE.OVER_MESSAGE' | translate }}</p>
+                <sr-btn [routerLink]="'/m/' + meetingId + '/event'"><mat-icon>flag</mat-icon> {{ 'LIVE.RESULTS_BUTTON' | translate }}</sr-btn>
+            </sr-no-content>
+        } @else if (event && event.event) {
             <sr-panel
                 class="livetiming-grid-element"
                 panelTitle="{{'COMMON.EVENT.SINGULAR' | translate}} {{event.event.number}} - {{event.event.relay_distance ? event.event.relay_distance : event.event.distance}}m {{'COMMON.STYLE.' + event.event.style.name + '.NAME' | translate}} {{event.event.name_extension}} {{'COMMON.GENDER.' + event.event.gender + '.NAME' | translate}}"
@@ -47,7 +54,7 @@
                 }
             </sr-panel>
         }
-        @if (starts.length < 1) {
+        @if (starts.length < 1 && !failed && !(noStarts && isOver())) {
             <sr-no-content>
                 {{ 'LIVE.NO_STARTS_MESSAGE' | translate }}
             </sr-no-content>

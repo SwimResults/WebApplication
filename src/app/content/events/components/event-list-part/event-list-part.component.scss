@@ -1,5 +1,22 @@
 @use "/src/colors";
 
+h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+}
+
+.part-date {
+    font-size: 16px;
+    font-weight: 400;
+    color: colors.$color-text-gray;
+}
+
+sr-event-list-event {
+    display: block;
+}
+
 sr-event-incident {
     display: block;
 }

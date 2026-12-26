@@ -1,11 +1,11 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PageTeamComponent} from './page-team.component';
-import {provideHttpClientTesting} from "@angular/common/http/testing";
+import {HttpTestingController, provideHttpClientTesting} from "@angular/common/http/testing";
 
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
-import {provideRouter} from "@angular/router";
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
+import {ActivatedRoute, provideRouter} from "@angular/router";
+import {of} from "rxjs";
 import {routes} from "../../../../app.routes";
 
 describe('PageTeamComponent', () => {
@@ -15,8 +15,9 @@ describe('PageTeamComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
         imports: [
-        TranslateModule.forRoot(), PageTeamComponent],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+        PageTeamComponent],
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes),
+            {provide: ActivatedRoute, useValue: {params: of({entity_id: '0123456789abcdef01234567'})}}]
 })
     .compileComponents();
 
@@ -27,5 +28,6 @@ describe('PageTeamComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    TestBed.inject(HttpTestingController).expectOne(r => r.url.endsWith('team/0123456789abcdef01234567'));
   });
 });

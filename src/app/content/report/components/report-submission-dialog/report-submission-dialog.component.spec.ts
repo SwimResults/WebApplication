@@ -1,8 +1,7 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {ReportSubmissionDialogComponent} from './report-submission-dialog.component';
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from "@angular/common/http";
 import {provideHttpClientTesting} from "@angular/common/http/testing";
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from "@angular/material/dialog";
 import {OAuthModule} from "angular-oauth2-oidc";
@@ -15,14 +14,13 @@ describe('ReportSubmissionDialogComponent', () => {
         await TestBed.configureTestingModule({
             imports: [
                 ReportSubmissionDialogComponent,
-                TranslateModule.forRoot(),
                 OAuthModule.forRoot(),
                 MatDialogModule
             ],
             providers: [
                 {provide: MAT_DIALOG_DATA, useValue: {}},
                 {provide: MatDialogRef, useValue: {}},
-                provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+                provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
         })
             .compileComponents();
 
