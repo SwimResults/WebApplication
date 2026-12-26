@@ -1,14 +1,15 @@
-import {Component, Input, inject} from '@angular/core';
+import {Component, Input, inject, ChangeDetectionStrategy} from '@angular/core';
 import {IsAuthedDirective} from '../../../../core/directive/is-authed.directive';
 import {ListViewComponent} from '../../../../shared/elements/list/list-view/list-view.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {Athlete, AthleteService, UserService, Meeting, IListTile, RefreshListRequest, AthleteListTile, FetchingModel} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-athlete-list-view',
     templateUrl: './athlete-list-view.component.html',
     styleUrls: ['./athlete-list-view.component.scss'],
-    imports: [IsAuthedDirective, ListViewComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [IsAuthedDirective, ListViewComponent, TranslatePipe]
 })
 export class AthleteListViewComponent {
     private athleteService = inject(AthleteService);

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import {RouterLink} from "@angular/router";
 import {Subscription} from "rxjs";
@@ -11,6 +11,7 @@ import {ReportService, UserReport, UserReportSubjectType} from '@swimresults/ang
     selector: 'sr-admin-report-view',
     imports: [RouterLink, BtnComponent, MatIcon],
     templateUrl: './admin-report-view.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './admin-report-view.component.scss'
 })
 export class AdminReportViewComponent implements OnInit, OnDestroy {

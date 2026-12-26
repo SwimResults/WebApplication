@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {StartListComponent} from '../../../../starts';
 import {StartListTileConfig, MeetingImpl, Start, AthleteRelation} from '@swimresults/angular';
 
@@ -6,6 +6,7 @@ import {StartListTileConfig, MeetingImpl, Start, AthleteRelation} from '@swimres
     selector: 'sr-livetiming-table',
     templateUrl: './livetiming-table.component.html',
     styleUrls: ['./livetiming-table.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [StartListComponent]
 })
 export class LivetimingTableComponent {

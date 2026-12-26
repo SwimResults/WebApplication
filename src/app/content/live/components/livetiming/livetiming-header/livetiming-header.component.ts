@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ChangeDetectionStrategy} from '@angular/core';
 import {ChangeHeatEvent, LiveSettingsData} from "../livetiming.component";
 import {HeatTimesComponent} from '../../../../../shared/elements/heat-times/heat-times.component';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
@@ -8,6 +8,7 @@ import {HeatImpl, MeetingImpl, MeetingStates} from '@swimresults/angular';
     selector: 'sr-livetiming-header',
     templateUrl: './livetiming-header.component.html',
     styleUrls: ['./livetiming-header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [HeatTimesComponent, MatSlideToggle]
 })
 export class LivetimingHeaderComponent {

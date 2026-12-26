@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {ReplaySubject, Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {ViewportScroller} from "@angular/common";
@@ -12,6 +12,7 @@ import {MeetingImpl, Heat} from '@swimresults/angular';
     selector: 'sr-admin-main-view',
     templateUrl: './admin-main-view.component.html',
     styleUrls: ['./admin-main-view.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [AdminHeatToolComponent, AdminLiveMessageToolComponent, AdminImportToolComponent, AdminReportViewComponent]
 })
 export class AdminMainViewComponent implements OnDestroy {

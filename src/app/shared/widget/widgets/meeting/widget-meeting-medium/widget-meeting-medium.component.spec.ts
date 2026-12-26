@@ -4,7 +4,7 @@ import {WidgetMeetingMediumComponent} from './widget-meeting-medium.component';
 import {MatIconModule} from "@angular/material/icon";
 
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../../app.routes";
 
@@ -16,7 +16,7 @@ describe('WidgetMeetingMediumComponent', () => {
     await TestBed.configureTestingModule({
         imports: [
         MatIconModule, WidgetMeetingMediumComponent],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
 })
     .compileComponents();
 

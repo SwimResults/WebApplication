@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {AdminNotificationSenderComponent} from '../admin-notification-sender/admin-notification-sender.component';
@@ -7,6 +7,7 @@ import {AdminNotificationSenderComponent} from '../admin-notification-sender/adm
     selector: 'sr-admin-notification-view',
     templateUrl: './admin-notification-view.component.html',
     styleUrl: './admin-notification-view.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [AdminNotificationSenderComponent]
 })
 export class AdminNotificationViewComponent implements OnDestroy {

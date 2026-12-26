@@ -1,5 +1,5 @@
-import {Component, Input, OnChanges, inject} from '@angular/core';
-import {TranslateModule, TranslateService} from '@ngx-translate/core';
+import {Component, Input, OnChanges, inject, ChangeDetectionStrategy} from '@angular/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {MatIcon} from "@angular/material/icon";
 import {LiveStatusImpl} from '@swimresults/angular';
 import {PanelComponent} from "../../../../../shared/elements/panel/panel.component";
@@ -10,7 +10,8 @@ import {LiveText, liveStatusText} from "../../../../../shared/live/live-status-t
     selector: 'sr-live-status-banner',
     templateUrl: './live-status-banner.component.html',
     styleUrls: ['./live-status-banner.component.scss'],
-    imports: [TranslateModule, MatIcon, PanelComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TranslatePipe, MatIcon, PanelComponent]
 })
 export class LiveStatusBannerComponent implements OnChanges {
     private translateService = inject(TranslateService);
@@ -20,6 +21,6 @@ export class LiveStatusBannerComponent implements OnChanges {
     statusText?: LiveText;
 
     ngOnChanges() {
-        this.statusText = this.status ? liveStatusText(this.status, this.translateService.currentLang) : undefined;
+        this.statusText = this.status ? liveStatusText(this.status, this.translateService.currentLang() ?? undefined) : undefined;
     }
 }

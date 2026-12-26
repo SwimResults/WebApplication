@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {Team} from '@swimresults/angular';
 
@@ -6,6 +6,7 @@ import {Team} from '@swimresults/angular';
     selector: 'sr-team-list-tile',
     templateUrl: './team-list-tile.component.html',
     styleUrls: ['./team-list-tile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent]
 })
 export class TeamListTileComponent {

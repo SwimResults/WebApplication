@@ -2,8 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {SettingsUserAthleteComponent} from './settings-user-athlete.component';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 
 describe('SettingsUserAthleteComponent', () => {
   let component: SettingsUserAthleteComponent;
@@ -11,8 +10,8 @@ describe('SettingsUserAthleteComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(), SettingsUserAthleteComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+        imports: [SettingsUserAthleteComponent],
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 

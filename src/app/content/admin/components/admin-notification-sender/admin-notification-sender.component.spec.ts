@@ -3,9 +3,8 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {AdminNotificationSenderComponent} from './admin-notification-sender.component';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
 import {MatIconModule} from "@angular/material/icon";
-import {TranslateModule} from "@ngx-translate/core";
 import {ReactiveFormsModule} from "@angular/forms";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 
 describe('AdminNotificationSenderComponent', () => {
   let component: AdminNotificationSenderComponent;
@@ -15,9 +14,8 @@ describe('AdminNotificationSenderComponent', () => {
     await TestBed.configureTestingModule({
         imports: [
         MatIconModule,
-        TranslateModule.forRoot(),
         ReactiveFormsModule, AdminNotificationSenderComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 

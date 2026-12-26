@@ -3,7 +3,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {AuthComponent} from './auth.component';
 import {OAuthModule} from "angular-oauth2-oidc";
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 
 describe('AuthComponent', () => {
   let component: AuthComponent;
@@ -13,7 +13,7 @@ describe('AuthComponent', () => {
     await TestBed.configureTestingModule({
     imports: [OAuthModule.forRoot(),
         AuthComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 

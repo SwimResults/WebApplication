@@ -6,8 +6,7 @@ import {CoreModule} from "../../../../core/core.module";
 
 import {OAuthModule} from "angular-oauth2-oidc";
 import {MatIconModule} from "@angular/material/icon";
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../app.routes";
 
@@ -20,8 +19,8 @@ describe('DashboardViewComponent', () => {
     imports: [CoreModule,
         OAuthModule.forRoot(),
         MatIconModule,
-        TranslateModule.forRoot(), DashboardViewComponent],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+        DashboardViewComponent],
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
 })
     .compileComponents();
 

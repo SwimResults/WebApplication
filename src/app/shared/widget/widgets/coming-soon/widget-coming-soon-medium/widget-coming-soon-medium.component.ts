@@ -1,11 +1,12 @@
-import {Component} from '@angular/core';
-import {TranslateModule} from '@ngx-translate/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'sr-widget-coming-soon-medium',
     templateUrl: './widget-coming-soon-medium.component.html',
     styleUrls: ['./widget-coming-soon-medium.component.scss'],
-    imports: [TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TranslatePipe]
 })
 export class WidgetComingSoonMediumComponent {
 

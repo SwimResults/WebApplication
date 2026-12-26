@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {TranslateService} from "@ngx-translate/core";
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {MatIcon} from '@angular/material/icon';
@@ -9,6 +9,7 @@ import {MeetingImpl} from '@swimresults/angular';
     selector: 'sr-meeting-list-tile',
     templateUrl: './meeting-list-tile.component.html',
     styleUrls: ['./meeting-list-tile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, MatIcon, RouterLink]
 })
 export class MeetingListTileComponent implements OnInit{

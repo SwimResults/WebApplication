@@ -5,7 +5,7 @@ import {provideHttpClientTesting} from "@angular/common/http/testing";
 import {MatRadioModule} from "@angular/material/radio";
 import {MatIconModule} from "@angular/material/icon";
 import {ReactiveFormsModule} from "@angular/forms";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 
 describe('AdminImportToolComponent', () => {
   let component: AdminImportToolComponent;
@@ -17,7 +17,7 @@ describe('AdminImportToolComponent', () => {
         MatRadioModule,
         MatIconModule,
         ReactiveFormsModule, AdminImportToolComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 

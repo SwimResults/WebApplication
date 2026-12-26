@@ -1,7 +1,7 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import {Component, inject, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {StartListComponent} from '../../../starts';
 import {PanelComponent} from "../../../../shared/elements/panel/panel.component";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {SpinnerComponent} from "../../../../shared/elements/spinner/spinner.component";
 import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
 import {StartService, Start, StartImpl, StartListTileConfig, FetchingModel} from '@swimresults/angular';
@@ -16,7 +16,8 @@ export interface AthleteStartsDay {
     selector: 'sr-athlete-starts',
     templateUrl: './athlete-starts.component.html',
     styleUrls: ['./athlete-starts.component.scss'],
-    imports: [LoadErrorComponent, StartListComponent, PanelComponent, TranslateModule, SpinnerComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, StartListComponent, PanelComponent, TranslatePipe, SpinnerComponent]
 })
 export class AthleteStartsComponent implements OnInit {
     private startService = inject(StartService);

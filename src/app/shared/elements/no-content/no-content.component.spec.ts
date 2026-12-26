@@ -1,7 +1,6 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {NoContentComponent} from './no-content.component';
-import {TranslateModule} from "@ngx-translate/core";
 
 describe('NoContentComponent', () => {
   let component: NoContentComponent;
@@ -10,7 +9,6 @@ describe('NoContentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
         imports: [
-            TranslateModule.forRoot(),
             NoContentComponent
         ]
     })

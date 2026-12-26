@@ -1,16 +1,17 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../../core/service/route.service";
 import {WidgetTitleComponent} from '../../../widget-title/widget-title.component';
 import {WidgetInfoTextComponent} from '../../../widget-info-text/widget-info-text.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MeetingImpl, Sponsor} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-widget-coming-soon-medium',
     templateUrl: './widget-sponsors-medium.component.html',
     styleUrls: ['./widget-sponsors-medium.component.scss'],
-    imports: [WidgetTitleComponent, WidgetInfoTextComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [WidgetTitleComponent, WidgetInfoTextComponent, TranslatePipe]
 })
 export class WidgetSponsorsMediumComponent implements OnDestroy {
     private routeService = inject(RouteService);

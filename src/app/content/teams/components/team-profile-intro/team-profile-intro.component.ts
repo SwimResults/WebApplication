@@ -1,7 +1,6 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import {countryFlags} from "../../../../core/constant/countryflags.constant";
 import {BtnComponent} from "../../../../shared/elements/buttons/btn/btn.component";
-import {TranslateModule} from "@ngx-translate/core";
 import {MatIcon} from "@angular/material/icon";
 import {ReportDialogService} from "../../../../core/service/report-dialog.service";
 import {Team, UserReportSubjectType} from '@swimresults/angular';
@@ -11,9 +10,9 @@ import {Team, UserReportSubjectType} from '@swimresults/angular';
     templateUrl: './team-profile-intro.component.html',
     imports: [
         BtnComponent,
-        TranslateModule,
         MatIcon
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./team-profile-intro.component.scss']
 })
 export class TeamProfileIntroComponent {

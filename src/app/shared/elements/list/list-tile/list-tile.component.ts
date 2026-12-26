@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output, ViewChild, inject} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ViewChild, inject, ChangeDetectionStrategy} from '@angular/core';
 import {MatMenu, MatMenuTrigger} from "@angular/material/menu";
 import {countryFlags} from "../../../../core/constant/countryflags.constant";
 import {IconPanelComponent} from '../../icon-panel/icon-panel.component';
@@ -6,7 +6,7 @@ import {RouterLink} from '@angular/router';
 import {BadgeComponent} from '../../badge/badge.component';
 import {MatIcon} from '@angular/material/icon';
 import {SpinnerComponent} from '../../spinner/spinner.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {UserDataService} from "../../../../core/service/user-data.service";
 import {IListTile, ListConfig, UserService, FetchingModel} from '@swimresults/angular';
 
@@ -14,7 +14,8 @@ import {IListTile, ListConfig, UserService, FetchingModel} from '@swimresults/an
     selector: 'sr-list-tile',
     templateUrl: './list-tile.component.html',
     styleUrls: ['./list-tile.component.scss'],
-    imports: [IconPanelComponent, RouterLink, BadgeComponent, MatMenuTrigger, MatIcon, SpinnerComponent, MatMenu, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [IconPanelComponent, RouterLink, BadgeComponent, MatMenuTrigger, MatIcon, SpinnerComponent, MatMenu, TranslatePipe]
 })
 export class ListTileComponent {
     private userService = inject(UserService);

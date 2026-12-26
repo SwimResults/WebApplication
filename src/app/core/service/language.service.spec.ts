@@ -1,5 +1,5 @@
 import {TestBed} from '@angular/core/testing';
-import {TranslateModule, TranslateService} from '@ngx-translate/core';
+import {TranslateService} from '@ngx-translate/core';
 import {LanguageService} from './language.service';
 
 describe('LanguageService', () => {
@@ -7,7 +7,7 @@ describe('LanguageService', () => {
 
     beforeEach(() => {
         stored = window.localStorage.getItem('language');
-        TestBed.configureTestingModule({imports: [TranslateModule.forRoot()]});
+        TestBed.configureTestingModule({});
     });
 
     afterEach(() => {
@@ -31,7 +31,7 @@ describe('LanguageService', () => {
     it('uses German for an unknown or no longer offered language', () => {
         window.localStorage.setItem('language', 'ru');
         TestBed.inject(LanguageService).init();
-        expect(TestBed.inject(TranslateService).currentLang).toBe('de');
+        expect(TestBed.inject(TranslateService).currentLang()).toBe('de');
         expect(document.documentElement.lang).toBe('de');
     });
 });

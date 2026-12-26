@@ -1,13 +1,14 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import {ListViewComponent} from '../../../../shared/elements/list/list-view/list-view.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {Team, TeamService, Meeting, TeamListTile, RefreshListRequest, FetchingModel} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-team-list-view',
     templateUrl: './team-list-view.component.html',
     styleUrls: ['./team-list-view.component.scss'],
-    imports: [ListViewComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ListViewComponent, TranslatePipe]
 })
 export class TeamListViewComponent {
   private teamService = inject(TeamService);

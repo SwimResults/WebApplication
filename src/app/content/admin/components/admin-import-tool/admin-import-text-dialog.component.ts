@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import {
     MAT_DIALOG_DATA,
     MatDialogRef,
@@ -17,6 +17,7 @@ import {ImportFileRequest} from '@swimresults/angular';
     selector: 'sr-admin-import-text-dialog',
     templateUrl: './admin-import-text-dialog.component.html',
     styleUrls: ['./admin-import-text-dialog.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, MatDialogContent, MatFormField, MatLabel, MatInput, ReactiveFormsModule, FormsModule, MatDialogActions, MatButton, MatDialogClose]
 })
 export class AdminImportTextDialogComponent {

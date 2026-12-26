@@ -1,7 +1,7 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, inject} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, inject, ChangeDetectionStrategy} from '@angular/core';
 import {Subscription} from 'rxjs';
 import {MatIcon} from '@angular/material/icon';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {BtnComponent} from '../buttons/btn/btn.component';
 import {ReconnectService} from '../../../core/service/reconnect.service';
 
@@ -13,7 +13,8 @@ import {ReconnectService} from '../../../core/service/reconnect.service';
     selector: 'sr-load-error',
     templateUrl: './load-error.component.html',
     styleUrls: ['./load-error.component.scss'],
-    imports: [BtnComponent, MatIcon, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [BtnComponent, MatIcon, TranslatePipe]
 })
 export class LoadErrorComponent implements OnInit, OnDestroy {
     private reconnectService = inject(ReconnectService);

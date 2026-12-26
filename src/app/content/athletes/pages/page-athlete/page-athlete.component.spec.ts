@@ -1,9 +1,10 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PageAthleteComponent} from './page-athlete.component';
-import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
-import {provideRouter} from "@angular/router";
+import {HttpTestingController, provideHttpClientTesting} from "@angular/common/http/testing";
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
+import {ActivatedRoute, provideRouter} from "@angular/router";
+import {of} from "rxjs";
 import {routes} from "../../../../app.routes";
 
 describe('PageAthleteComponent', () => {
@@ -14,7 +15,8 @@ describe('PageAthleteComponent', () => {
     await TestBed.configureTestingModule({
         imports: [
             PageAthleteComponent],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes),
+            {provide: ActivatedRoute, useValue: {params: of({entity_id: 'mustermann,max-2005'})}}]
 })
     .compileComponents();
 
@@ -25,5 +27,6 @@ describe('PageAthleteComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    TestBed.inject(HttpTestingController).expectOne(r => r.urlWithParams.includes('alias=mustermann,max&year=2005'));
   });
 });

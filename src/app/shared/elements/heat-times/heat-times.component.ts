@@ -1,9 +1,10 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {HeatImpl} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-heat-times',
     templateUrl: './heat-times.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./heat-times.component.scss']
 })
 export class HeatTimesComponent {

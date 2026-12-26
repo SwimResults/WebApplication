@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../../core/service/route.service";
 import {MatIcon} from '@angular/material/icon';
@@ -8,6 +8,7 @@ import {MeetingImpl} from '@swimresults/angular';
     selector: 'sr-widget-meeting-medium',
     templateUrl: './widget-meeting-medium.component.html',
     styleUrls: ['./../widget-meeting.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIcon]
 })
 export class WidgetMeetingMediumComponent implements OnDestroy {

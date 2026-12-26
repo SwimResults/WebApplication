@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {HeatTimesComponent} from '../heat-times/heat-times.component';
 import {HeatImpl} from '@swimresults/angular';
 
@@ -6,6 +6,7 @@ import {HeatImpl} from '@swimresults/angular';
     selector: 'sr-panel',
     templateUrl: './panel.component.html',
     styleUrls: ['./panel.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [HeatTimesComponent]
 })
 export class PanelComponent {

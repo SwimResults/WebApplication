@@ -2,9 +2,8 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {Example1Component} from './example1.component';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {TranslateModule} from "@ngx-translate/core";
 import {MatIconModule} from "@angular/material/icon";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 
 describe('Example1Component', () => {
   let component: Example1Component;
@@ -14,8 +13,8 @@ describe('Example1Component', () => {
     await TestBed.configureTestingModule({
         imports: [
         MatIconModule,
-        TranslateModule.forRoot(), Example1Component],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+        Example1Component],
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 
