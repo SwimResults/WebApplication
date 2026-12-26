@@ -1,10 +1,16 @@
 @if (event) {
-    <div>
-        @if (heatInfo && heatInfo.first_heat) {
+    <div [class.event-current]="current" [attr.aria-current]="current ? 'true' : null">
+        @if (hasStart() && heatInfo) {
             <sr-heat-times class="time-info" [heat]="heatInfo.first_heat"></sr-heat-times>
         }
-        @if (!heatInfo || heatInfo && !heatInfo.first_heat) {
-            <div class="time-info"></div>
+        @if (!hasStart()) {
+            <div class="time-info">
+                <span class="time-not-set" role="img" [title]="'EVENT.LIST.NO_START_TIME' | translate"
+                      [attr.aria-label]="'EVENT.LIST.NO_START_TIME' | translate">–:–</span>
+                @if (getKnownStart(); as start) {
+                    <span class="time-known">{{ start }}</span>
+                }
+            </div>
         }
         <sr-icon-panel [textContent]="event.number + ''"></sr-icon-panel>
         <div (click)="openEvent()" class="event-info-content {{clickable ? 'event-clickable' : ''}}">
@@ -13,9 +19,14 @@
           - {{ event.relay_distance ? event.relay_distance : event.distance }}m {{ 'COMMON.STYLE.' + event.style.name + '.NAME' | translate }} {{ event.name_extension }} {{ 'COMMON.GENDER.' + event.gender + '.NAME' | translate }}
       }
     </span>
-            @if (heatInfo && heatInfo.amount) {
+            @if (current || heatInfo?.amount) {
                 <span class="event-heats">
-        {{ heatInfo.amount === 1 ? "1 " + heatString : heatInfo.amount + " " + heatsString }}
+        @if (heatInfo?.amount; as amount) {
+            <span>{{ amount === 1 ? "1 " + heatString : amount + " " + heatsString }}</span>
+        }
+        @if (current) {
+            <sr-badge>{{ 'EVENT.LIST.CURRENT' | translate }}</sr-badge>
+        }
       </span>
             }
   </div>

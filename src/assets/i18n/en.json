@@ -48,6 +48,10 @@
             "PAGE_TITLE": "Schedule",
             "PART_TITLE": "Part",
             "NO_EVENTS_MESSAGE": "No events have been found.",
+            "JUMP_CURRENT": "Go to the current event",
+            "JUMP_NEXT": "Go to the next event",
+            "CURRENT": "now",
+            "NO_START_TIME": "Start time not known",
             "INCIDENT": {
                 "WARMUP": "Warm-up",
                 "JUDGES_MEETING": "Judges Meeting",
