@@ -1,0 +1,15 @@
+@if (others().length) {
+    <button type="button" class="year" [matMenuTriggerFor]="years" [title]="'HEADER.OTHER_YEARS' | translate"
+            [attr.aria-label]="year() + ', ' + ('HEADER.OTHER_YEARS' | translate)">{{ year() }}<mat-icon inline>expand_more</mat-icon></button>
+    <mat-menu #years="matMenu">
+        @for (other of others(); track other.meet_id) {
+            <button mat-menu-item (click)="open(other)" [class.current]="other.meet_id === meeting().meet_id"
+                    [attr.aria-current]="other.meet_id === meeting().meet_id ? 'page' : null">
+                <b>{{ other.getStartDate().getFullYear() }}</b>
+                <span class="date">{{ other.getDateString() }}</span>
+            </button>
+        }
+    </mat-menu>
+} @else {
+    {{ year() }}
+}

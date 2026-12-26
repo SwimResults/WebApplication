@@ -241,6 +241,7 @@
         "CERTIFICATES": "Certificates"
     },
     "HEADER": {
+        "OTHER_YEARS": "Other years of this meeting",
         "MENU": {
             "FEEDBACK": {
                 "ADMIN_REPORTS_BUTTON": "Reports",

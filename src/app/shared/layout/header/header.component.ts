@@ -6,6 +6,7 @@ import {IconPanelComponent} from '../../elements/icon-panel/icon-panel.component
 import {HeaderButtonsComponent} from './header-buttons/header-buttons.component';
 import {MatIcon} from "@angular/material/icon";
 import {TranslatePipe} from "@ngx-translate/core";
+import {YearSwitchComponent} from './year-switch/year-switch.component';
 import {MeetingImpl} from '@swimresults/angular';
 
 @Component({
@@ -13,7 +14,7 @@ import {MeetingImpl} from '@swimresults/angular';
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TranslatePipe, PanelComponent, IconPanelComponent, HeaderButtonsComponent, MatIcon]
+    imports: [TranslatePipe, PanelComponent, IconPanelComponent, HeaderButtonsComponent, MatIcon, YearSwitchComponent]
 })
 export class HeaderComponent {
   private routeService = inject(RouteService);

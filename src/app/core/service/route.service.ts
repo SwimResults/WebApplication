@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import {ActivatedRoute, NavigationEnd, Router} from "@angular/router";
-import {BehaviorSubject, distinctUntilChanged, filter, map, mergeMap} from "rxjs";
+import {ActivatedRouteSnapshot, ResolveEnd, Router} from "@angular/router";
+import {BehaviorSubject, distinctUntilChanged, filter} from "rxjs";
 import {isNotFound} from "../function/error.functions";
 import {ReconnectService} from "./reconnect.service";
 import {RouteEvent, MeetingService, Meeting} from '@swimresults/angular';
@@ -9,7 +9,6 @@ import {RouteEvent, MeetingService, Meeting} from '@swimresults/angular';
   providedIn: 'root'
 })
 export class RouteService {
-  private activatedRoute = inject(ActivatedRoute);
   private router = inject(Router);
   private meetingService = inject(MeetingService);
 
@@ -26,30 +25,16 @@ export class RouteService {
   public meetingError = this.meetingErrorSubject.asObservable().pipe(distinctUntilChanged());
 
   constructor() {
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      map(() => this.activatedRoute),
-      map((route) => {
-        let ev: string | null = null;
-        while (route.firstChild) {
-          route = route.firstChild;
-          if (route.snapshot.paramMap.has('event')) {
-            ev = route.snapshot.paramMap.get('event');
-            break;
-          }
-        }
-
-        if (ev) this.currentMeetingIdSubject.next(ev);
-        else this.currentMeetingIdSubject.next(undefined);
-
-        this.loadMeeting(ev);
-        return route;
-      }),
-      mergeMap((route) => {
-        return route.data;
-      })
-    )
-      .subscribe();
+    // ResolveEnd comes before the page is built: it would load the old meeting first with NavigationEnd
+    this.router.events.pipe(filter(event => event instanceof ResolveEnd)).subscribe(event => {
+      let route: ActivatedRouteSnapshot | null = event.state.root;
+      while (route && !route.paramMap.has('event')) route = route.firstChild;
+      const meetingId = route?.paramMap.get('event') || null;
+      // the new page must not get the old meeting while the new one is loading
+      if (meetingId && meetingId !== this.currentMeetingIdSubject.value) this.currentMeetingSubject.next({} as RouteEvent);
+      this.currentMeetingIdSubject.next(meetingId ?? undefined);
+      this.loadMeeting(meetingId);
+    });
   }
 
   /** tries again to load the meeting; if it works, the content of the page is loaded again as well */
