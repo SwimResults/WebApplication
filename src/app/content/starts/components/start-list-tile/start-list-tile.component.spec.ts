@@ -2,9 +2,8 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {StartListTileComponent} from './start-list-tile.component';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from '@angular/router';
-import {TranslateModule} from '@ngx-translate/core';
 import {of} from 'rxjs';
 import {EventService, MeetingEvent, Start, StartListTileConfig} from '@swimresults/angular';
 
@@ -17,7 +16,7 @@ describe('StartListTileComponent', () => {
         imports: [
             StartListTileComponent
         ],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 
@@ -37,8 +36,8 @@ describe('StartListTileComponent: own style per start', () => {
 
   function create(config: Partial<StartListTileConfig>, own: Partial<Start> = {}) {
     TestBed.configureTestingModule({
-      imports: [StartListTileComponent, TranslateModule.forRoot()],
-      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter([]),
+      imports: [StartListTileComponent],
+      providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter([]),
         {provide: EventService, useValue: {getCachedEventByMeetingAndNumber: () =>
             of({number: 40, distance: 100, style: {name: 'FREESTYLE'}} as MeetingEvent)}}],
     });

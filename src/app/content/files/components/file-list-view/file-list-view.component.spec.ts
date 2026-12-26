@@ -2,10 +2,9 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {FileListViewComponent} from './file-list-view.component';
 
-import {TranslateModule} from "@ngx-translate/core";
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../app.routes";
-import {provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from "@angular/common/http";
 import {provideHttpClientTesting} from "@angular/common/http/testing";
 
 describe('FileListViewComponent', () => {
@@ -15,10 +14,9 @@ describe('FileListViewComponent', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [
-                TranslateModule.forRoot(),
                 FileListViewComponent
             ],
-            providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+            providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
         })
             .compileComponents();
 

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {OAuthService} from "angular-oauth2-oidc";
 import {filter, Subscription} from "rxjs";
 import {AuthService} from "../../core/service/auth.service";
@@ -9,6 +9,7 @@ import {SpinnerComponent} from '../../shared/elements/spinner/spinner.component'
     selector: 'sr-auth',
     templateUrl: './auth.component.html',
     styleUrls: ['./auth.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SpinnerComponent]
 })
 export class AuthComponent implements OnDestroy {

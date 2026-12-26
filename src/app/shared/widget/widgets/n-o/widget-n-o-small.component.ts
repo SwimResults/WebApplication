@@ -1,16 +1,17 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {count, Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {SpinnerComponent} from '../../../elements/spinner/spinner.component';
 import {WidgetTitleComponent} from '../../widget-title/widget-title.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {FetchingModel} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-widget-n-o-small',
     templateUrl: './widget-n-o-small.component.html',
     styleUrls: ['./widget-n-o-small.component.scss'],
-    imports: [SpinnerComponent, WidgetTitleComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [SpinnerComponent, WidgetTitleComponent, TranslatePipe]
 })
 export class WidgetNOSmallComponent implements OnInit, OnDestroy {
     meetingId?: string;

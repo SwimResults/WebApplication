@@ -1,18 +1,19 @@
 import {TestBed} from '@angular/core/testing';
-import {Component} from '@angular/core';
-import {provideHttpClient} from '@angular/common/http';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
+import {provideHttpClient, withXhr} from '@angular/common/http';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {Router, provideRouter} from '@angular/router';
 import {RouteService} from './route.service';
 import {ReconnectService} from './reconnect.service';
 
-@Component({selector: 'sr-test-page', template: ''})
+@Component({selector: 'sr-test-page', changeDetection: ChangeDetectionStrategy.Eager,
+ template: ''})
 class TestPageComponent {}
 
 describe('RouteService', () => {
     it('reports a meeting that cannot be loaded, and reloads the page once when it works again', async () => {
         TestBed.configureTestingModule({
-            providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{path: 'm/:event', component: TestPageComponent}])]
+            providers: [provideHttpClient(withXhr()), provideHttpClientTesting(), provideRouter([{path: 'm/:event', component: TestPageComponent}])]
         });
         const service = TestBed.inject(RouteService);
         const http = TestBed.inject(HttpTestingController);

@@ -1,7 +1,6 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {ListViewComponent} from './list-view.component';
-import {TranslateModule} from "@ngx-translate/core";
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../app.routes";
 
@@ -13,8 +12,7 @@ describe('ListViewComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
         imports: [
-        TranslateModule.forRoot(),
-            ListViewComponent
+        ListViewComponent
         ],
         providers: [provideRouter(routes)]
     })

@@ -1,8 +1,8 @@
-import {Component, inject, OnDestroy} from '@angular/core';
+import {Component, inject, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
 import {TranslateService} from "@ngx-translate/core";
 import {LanguageService} from "./core/service/language.service";
 import {LoadErrorComponent} from "./shared/elements/load-error/load-error.component";
-import {environment} from 'src/environments/environment';
+import {environment} from '../environments/environment';
 import {SidebarMenuService} from "./core/service/sidebar-menu.service";
 import {Subscription} from "rxjs";
 import {RouteService} from "./core/service/route.service";
@@ -18,6 +18,7 @@ import {MeetingImpl, MeetingStates} from '@swimresults/angular';
     selector: 'sr-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [LoadErrorComponent, AsyncPipe, SidebarComponent, HeaderComponent, RouterOutlet, LiveBarComponent, UpperCasePipe]
 })
 export class AppComponent implements OnDestroy {

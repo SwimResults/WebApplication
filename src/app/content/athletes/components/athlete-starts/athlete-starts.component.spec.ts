@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {AthleteStartsComponent} from './athlete-starts.component';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 
 describe('AthleteStartsComponent', () => {
   let component: AthleteStartsComponent;
@@ -11,7 +11,7 @@ describe('AthleteStartsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
         imports: [AthleteStartsComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 

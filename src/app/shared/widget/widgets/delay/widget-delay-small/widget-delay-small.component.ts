@@ -1,17 +1,18 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../../core/service/route.service";
 import {SpinnerComponent} from '../../../../elements/spinner/spinner.component';
 import {WidgetTitleComponent} from '../../../widget-title/widget-title.component';
 import {WidgetInfoTextComponent} from '../../../widget-info-text/widget-info-text.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {FetchingModel, HeatService, HeatImpl} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-widget-delay-small',
     templateUrl: './widget-delay-small.component.html',
     styleUrls: ['./widget-delay-small.component.scss'],
-    imports: [SpinnerComponent, WidgetTitleComponent, WidgetInfoTextComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [SpinnerComponent, WidgetTitleComponent, WidgetInfoTextComponent, TranslatePipe]
 })
 export class WidgetDelaySmallComponent implements OnInit, OnDestroy {
     private heatService = inject(HeatService);

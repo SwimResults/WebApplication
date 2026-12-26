@@ -1,11 +1,11 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {FileListTileComponent} from '../file-list-tile/file-list-tile.component';
 import {NoContentComponent} from '../../../../shared/elements/no-content/no-content.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
 import {StorageFile, FileService, FetchingModel} from '@swimresults/angular';
 
@@ -13,7 +13,8 @@ import {StorageFile, FileService, FetchingModel} from '@swimresults/angular';
     selector: 'sr-file-list',
     templateUrl: './file-list.component.html',
     styleUrls: ['./file-list.component.scss'],
-    imports: [LoadErrorComponent, SpinnerComponent, PanelComponent, FileListTileComponent, NoContentComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, SpinnerComponent, PanelComponent, FileListTileComponent, NoContentComponent, TranslatePipe]
 })
 export class FileListComponent implements OnDestroy {
   private routeService = inject(RouteService);

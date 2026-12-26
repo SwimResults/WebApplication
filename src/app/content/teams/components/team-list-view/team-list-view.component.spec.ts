@@ -2,9 +2,8 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TeamListViewComponent} from './team-list-view.component';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {TranslateModule} from "@ngx-translate/core";
 
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../app.routes";
 
@@ -15,10 +14,9 @@ describe('TeamListViewComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
         imports: [
-        TranslateModule.forRoot(),
-            TeamListViewComponent
+        TeamListViewComponent
         ],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
 })
     .compileComponents();
 

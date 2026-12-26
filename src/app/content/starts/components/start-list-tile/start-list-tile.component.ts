@@ -1,16 +1,17 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {HeatTimesComponent} from '../../../../shared/elements/heat-times/heat-times.component';
 import {IconPanelComponent} from '../../../../shared/elements/icon-panel/icon-panel.component';
 import {RouterLink} from '@angular/router';
 import {MatIcon} from '@angular/material/icon';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {ResultTypes, Start, StartImpl, StartId, EventService, MeetingService, StartService, StartListTileConfig, MeetingImpl, MeetingEvent, AthleteRelation, AthleteRelationType} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-start-list-tile',
     templateUrl: './start-list-tile.component.html',
     styleUrls: ['./start-list-tile.component.scss'],
-    imports: [HeatTimesComponent, IconPanelComponent, RouterLink, MatIcon, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [HeatTimesComponent, IconPanelComponent, RouterLink, MatIcon, TranslatePipe]
 })
 export class StartListTileComponent implements OnInit {
     private startService = inject(StartService);

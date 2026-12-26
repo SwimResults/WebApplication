@@ -26,7 +26,7 @@ export class LanguageService {
     private use(lang: string) {
         if (!LANGUAGES[lang]) lang = DEFAULT_LANGUAGE;
         // German is complete; texts missing in another language are shown in English
-        this.translateService.setDefaultLang(lang === 'de' ? 'de' : 'en');
+        this.translateService.setFallbackLang(lang === 'de' ? 'de' : 'en');
         this.translateService.use(lang);
         this.document.documentElement.lang = LANGUAGES[lang];
     }

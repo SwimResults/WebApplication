@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {EMPTY, Observable, Subscription, map, of, switchMap, timer} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {ActivatedRoute, RouterLink} from "@angular/router";
@@ -8,7 +8,7 @@ import {PanelComponent} from '../../../../shared/elements/panel/panel.component'
 import {LivetimingTableComponent} from './livetiming-table/livetiming-table.component';
 import {NoContentComponent} from '../../../../shared/elements/no-content/no-content.component';
 import {LivetimingControlsComponent} from './livetiming-controls/livetiming-controls.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {UserDataService} from "../../../../core/service/user-data.service";
 import {MatIcon} from "@angular/material/icon";
 import {BtnComponent} from "../../../../shared/elements/buttons/btn/btn.component";
@@ -41,7 +41,8 @@ const REFRESH_WITHOUT_STATUS = 5_000;
     selector: 'sr-livetiming',
     templateUrl: './livetiming.component.html',
     styleUrls: ['./livetiming.component.scss'],
-    imports: [LoadErrorComponent, SpinnerComponent, LiveStatusBannerComponent, LivetimingHeaderComponent, PanelComponent, LivetimingTableComponent, NoContentComponent, LivetimingControlsComponent, TranslateModule, RouterLink, MatIcon, BtnComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, SpinnerComponent, LiveStatusBannerComponent, LivetimingHeaderComponent, PanelComponent, LivetimingTableComponent, NoContentComponent, LivetimingControlsComponent, TranslatePipe, RouterLink, MatIcon, BtnComponent]
 })
 export class LivetimingComponent implements OnInit, OnDestroy {
     private routeService = inject(RouteService);

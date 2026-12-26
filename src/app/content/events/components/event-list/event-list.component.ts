@@ -1,10 +1,10 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {NoContentComponent} from '../../../../shared/elements/no-content/no-content.component';
 import {EventListPartComponent} from '../event-list-part/event-list-part.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
 import {MeetingImpl, MeetingPart, EventService, MeetingService, FetchingModel, IncidentImpl} from '@swimresults/angular';
 
@@ -12,7 +12,8 @@ import {MeetingImpl, MeetingPart, EventService, MeetingService, FetchingModel, I
     selector: 'sr-event-list',
     templateUrl: './event-list.component.html',
     styleUrls: ['./event-list.component.scss'],
-    imports: [LoadErrorComponent, SpinnerComponent, NoContentComponent, EventListPartComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, SpinnerComponent, NoContentComponent, EventListPartComponent, TranslatePipe]
 })
 export class EventListComponent implements OnDestroy {
     private routeService = inject(RouteService);

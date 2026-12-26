@@ -1,16 +1,17 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {EventIncidentComponent} from '../event-incident/event-incident.component';
 import {EventListEventComponent} from '../event-list-event/event-list-event.component';
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MeetingPart, EventListHeatImpl, FetchingModel, MeetingImpl, HeatService, IncidentImpl} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-event-list-part',
     templateUrl: './event-list-part.component.html',
     styleUrl: './event-list-part.component.scss',
-    imports: [PanelComponent, EventIncidentComponent, EventListEventComponent, SpinnerComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [PanelComponent, EventIncidentComponent, EventListEventComponent, SpinnerComponent, TranslatePipe]
 })
 export class EventListPartComponent implements OnInit {
     private heatService = inject(HeatService);

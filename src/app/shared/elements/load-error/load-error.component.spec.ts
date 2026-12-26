@@ -1,5 +1,4 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {TranslateModule} from '@ngx-translate/core';
 import {LoadErrorComponent} from './load-error.component';
 
 describe('LoadErrorComponent', () => {
@@ -7,7 +6,7 @@ describe('LoadErrorComponent', () => {
     let retries: number;
 
     beforeEach(() => {
-        TestBed.configureTestingModule({imports: [TranslateModule.forRoot(), LoadErrorComponent]});
+        TestBed.configureTestingModule({imports: [LoadErrorComponent]});
         fixture = TestBed.createComponent(LoadErrorComponent);
         retries = 0;
         fixture.componentInstance.retry.subscribe(() => retries++);

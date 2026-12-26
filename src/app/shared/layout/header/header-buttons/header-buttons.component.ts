@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import {TranslateModule} from "@ngx-translate/core";
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import {TranslatePipe} from "@ngx-translate/core";
 import {SidebarMenuService} from "../../../../core/service/sidebar-menu.service";
 import {LanguageService} from "../../../../core/service/language.service";
 import {AuthService} from "../../../../core/service/auth.service";
@@ -16,7 +16,8 @@ import {ReportDialogService} from "../../../../core/service/report-dialog.servic
     selector: 'sr-header-buttons',
     templateUrl: './header-buttons.component.html',
     styleUrls: ['./header-buttons.component.scss'],
-    imports: [MatMenuTrigger, MatIcon, MatMenu, MatDivider, IsAdminDirective, RouterLink, IsAuthedDirective, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatMenuTrigger, MatIcon, MatMenu, MatDivider, IsAdminDirective, RouterLink, IsAuthedDirective, TranslatePipe]
 })
 export class HeaderButtonsComponent {
   private languageService = inject(LanguageService);

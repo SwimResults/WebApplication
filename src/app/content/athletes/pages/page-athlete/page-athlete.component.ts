@@ -1,11 +1,11 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
 import {RouteService} from "../../../../core/service/route.service";
 import {Subscription} from "rxjs";
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {AthleteProfileIntroComponent} from '../../components';
 import {AthleteStartsComponent} from '../../components';
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {PanelComponent} from "../../../../shared/elements/panel/panel.component";
 import {MatIcon} from "@angular/material/icon";
 import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
@@ -16,7 +16,8 @@ import {Athlete, AthleteService, Meeting, FetchingModel, Certificate} from '@swi
     selector: 'sr-page-athlete',
     templateUrl: './page-athlete.component.html',
     styleUrls: ['./page-athlete.component.scss'],
-    imports: [LoadErrorComponent, SpinnerComponent, AthleteProfileIntroComponent, AthleteStartsComponent, TranslateModule, PanelComponent, MatIcon]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, SpinnerComponent, AthleteProfileIntroComponent, AthleteStartsComponent, TranslatePipe, PanelComponent, MatIcon]
 })
 export class PageAthleteComponent implements OnInit, OnDestroy {
   private athleteService = inject(AthleteService);

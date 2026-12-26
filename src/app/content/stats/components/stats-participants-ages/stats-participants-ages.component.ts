@@ -1,6 +1,6 @@
-import {Component, inject, OnDestroy} from '@angular/core';
+import {Component, inject, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
 import {Subscription} from "rxjs";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import {RouteService} from "../../../../core/service/route.service";
 import {StartService, YearStats, GenderStats} from '@swimresults/angular';
@@ -8,10 +8,11 @@ import {StartService, YearStats, GenderStats} from '@swimresults/angular';
 @Component({
   selector: 'sr-stats-participants-ages',
     imports: [
-                TranslateModule,
+                TranslatePipe,
         MatProgressBarModule,
     ],
   templateUrl: './stats-participants-ages.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './stats-participants-ages.component.scss'
 })
 export class StatsParticipantsAgesComponent implements OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../../core/service/route.service";
 import {WidgetTitleComponent} from '../../../widget-title/widget-title.component';
@@ -7,14 +7,15 @@ import {WidgetInfoTextComponent} from '../../../widget-info-text/widget-info-tex
 import {BtnComponent} from '../../../../elements/buttons/btn/btn.component';
 import {RouterLink} from '@angular/router';
 import {StartListComponent} from '../../../../../content/starts';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {User, StartService, UserService, Start, StartListTileConfig, HeatImpl} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-widget-starts-large',
     templateUrl: './widget-starts-large.component.html',
     styleUrls: ['./widget-starts-large.component.scss'],
-    imports: [WidgetTitleComponent, WidgetLoginRequiredComponent, WidgetInfoTextComponent, BtnComponent, RouterLink, StartListComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [WidgetTitleComponent, WidgetLoginRequiredComponent, WidgetInfoTextComponent, BtnComponent, RouterLink, StartListComponent, TranslatePipe]
 })
 export class WidgetStartsLargeComponent implements OnInit, OnDestroy {
     private userService = inject(UserService);

@@ -1,7 +1,7 @@
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
-import { Component, OnDestroy, inject } from "@angular/core";
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from "@angular/core";
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {FileIconComponent} from "../../../elements/file-icon/file-icon.component";
 import {WidgetInfoTextComponent} from "../../widget-info-text/widget-info-text.component";
 import {FileService, StorageFile} from '@swimresults/angular';
@@ -10,7 +10,8 @@ import {FileService, StorageFile} from '@swimresults/angular';
     selector: 'sr-widget-file-small',
     templateUrl: './widget-file-small.component.html',
     styleUrls: ['./widget-file-small.component.scss'],
-    imports: [FileIconComponent, WidgetInfoTextComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FileIconComponent, WidgetInfoTextComponent, TranslatePipe]
 })
 export class WidgetFileSmallComponent implements OnDestroy {
     private fileService = inject(FileService);

@@ -1,5 +1,5 @@
-import {Component, ElementRef, Injector, afterNextRender, effect, inject, input, output, viewChild} from '@angular/core';
-import {TranslateModule} from '@ngx-translate/core';
+import {Component, ElementRef, Injector, afterNextRender, effect, inject, input, output, viewChild, ChangeDetectionStrategy} from '@angular/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MatCheckbox} from '@angular/material/checkbox';
 import {MatIcon} from '@angular/material/icon';
 import {PanelComponent} from '../../../../../shared/elements/panel/panel.component';
@@ -13,7 +13,8 @@ import {SpeakerEventGroup} from '../speaker-heat';
     selector: 'sr-speaker-heat-list',
     templateUrl: './speaker-heat-list.component.html',
     styleUrl: './speaker-heat-list.component.scss',
-    imports: [TranslateModule, MatCheckbox, MatIcon, PanelComponent, HeatTimesComponent, IconPanelComponent, BtnComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TranslatePipe, MatCheckbox, MatIcon, PanelComponent, HeatTimesComponent, IconPanelComponent, BtnComponent]
 })
 export class SpeakerHeatListComponent {
     private injector = inject(Injector);

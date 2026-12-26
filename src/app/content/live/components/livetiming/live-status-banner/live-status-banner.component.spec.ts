@@ -1,5 +1,4 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {TranslateModule} from "@ngx-translate/core";
 import {LiveStatus, LiveStatusImpl} from '@swimresults/angular';
 import {LiveStatusBannerComponent} from './live-status-banner.component';
 
@@ -15,7 +14,7 @@ describe('LiveStatusBannerComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [TranslateModule.forRoot(), LiveStatusBannerComponent],
+            imports: [LiveStatusBannerComponent],
         }).compileComponents();
         fixture = TestBed.createComponent(LiveStatusBannerComponent);
     });

@@ -1,4 +1,4 @@
-import {Component, inject, OnDestroy, OnInit} from '@angular/core';
+import {Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {AuthService} from "../../../../core/service/auth.service";
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
@@ -6,14 +6,15 @@ import {OAuthService} from "angular-oauth2-oidc";
 import {MatIcon} from '@angular/material/icon';
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {WidgetViewerComponent} from '../../../../shared/widget/widget-viewer/widget-viewer.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {DashboardService, Dashboard, MeetingImpl, MeetingStates, User, MeetingService} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-dashboard-view',
     templateUrl: './dashboard-view.component.html',
     styleUrls: ['./dashboard-view.component.scss'],
-    imports: [MatIcon, SpinnerComponent, WidgetViewerComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatIcon, SpinnerComponent, WidgetViewerComponent, TranslatePipe]
 })
 export class DashboardViewComponent implements OnInit, OnDestroy {
     private dashboardService = inject(DashboardService);

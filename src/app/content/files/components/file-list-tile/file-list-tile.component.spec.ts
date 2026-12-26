@@ -1,7 +1,6 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {FileListTileComponent} from './file-list-tile.component';
-import {TranslateModule} from "@ngx-translate/core";
 
 describe('FileListTileComponent', () => {
     let component: FileListTileComponent;
@@ -10,7 +9,6 @@ describe('FileListTileComponent', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [
-                TranslateModule.forRoot(),
                 FileListTileComponent
             ]
         })

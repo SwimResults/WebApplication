@@ -1,10 +1,11 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {DashboardViewComponent} from '../../components/dashboard-view/dashboard-view.component';
 
 @Component({
     selector: 'sr-page-dashboard-event',
     templateUrl: './page-dashboard-event.component.html',
     styleUrls: ['./page-dashboard-event.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [DashboardViewComponent]
 })
 export class PageDashboardEventComponent {

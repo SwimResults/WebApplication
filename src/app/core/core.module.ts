@@ -1,7 +1,6 @@
 import { NgModule, inject } from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
-import {TranslateModule} from "@ngx-translate/core";
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from "@angular/common/http";
 import {IsVisibleDirective} from './directive/is-visible.directive';
 import {WidgetDirective} from './directive/widget.directive';
 import {IsAuthedDirective} from './directive/is-authed.directive';
@@ -9,7 +8,6 @@ import {IsAdminDirective} from './directive/is-admin.directive';
 
 @NgModule({
     exports: [
-        TranslateModule,
         IsVisibleDirective,
         WidgetDirective,
         IsAuthedDirective,
@@ -17,13 +15,12 @@ import {IsAdminDirective} from './directive/is-admin.directive';
     ],
     imports: [
         CommonModule,
-        TranslateModule,
         IsVisibleDirective,
         WidgetDirective,
         IsAuthedDirective,
         IsAdminDirective
     ],
-    providers: [provideHttpClient(withInterceptorsFromDi())]
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())]
 })
 export class CoreModule {
   constructor(){

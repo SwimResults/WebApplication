@@ -1,4 +1,4 @@
-import {Component, OnDestroy, inject} from '@angular/core';
+import {Component, OnDestroy, inject, ChangeDetectionStrategy} from '@angular/core';
 import {RouterLink} from "@angular/router";
 import {RouteService} from "../../../core/service/route.service";
 import {SidebarMenuService} from "../../../core/service/sidebar-menu.service";
@@ -6,14 +6,15 @@ import {Subscription} from "rxjs";
 import {MatIcon} from '@angular/material/icon';
 import {NavDefaultComponent} from './nav-default/nav-default.component';
 import {NavEventComponent} from './nav-event/nav-event.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {Meeting} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-nav',
     templateUrl: './nav.component.html',
     styleUrls: ['./nav.component.scss'],
-    imports: [RouterLink, MatIcon, NavDefaultComponent, NavEventComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink, MatIcon, NavDefaultComponent, NavEventComponent, TranslatePipe]
 })
 export class NavComponent implements OnDestroy {
     private routeService = inject(RouteService);

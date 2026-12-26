@@ -1,10 +1,11 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ChangeDetectionStrategy} from '@angular/core';
 import {SpinnerComponent} from '../../spinner/spinner.component';
 
 @Component({
     selector: 'sr-btn',
     templateUrl: './btn.component.html',
     styleUrls: ['./btn.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SpinnerComponent]
 })
 export class BtnComponent {

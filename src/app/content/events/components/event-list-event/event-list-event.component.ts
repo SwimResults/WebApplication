@@ -1,6 +1,6 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {HeatTimesComponent} from '../../../../shared/elements/heat-times/heat-times.component';
 import {IconPanelComponent} from '../../../../shared/elements/icon-panel/icon-panel.component';
 import {MeetingEvent, EventListHeatImpl} from '@swimresults/angular';
@@ -9,7 +9,8 @@ import {MeetingEvent, EventListHeatImpl} from '@swimresults/angular';
     selector: 'sr-event-list-event',
     templateUrl: './event-list-event.component.html',
     styleUrls: ['./event-list-event.component.scss'],
-    imports: [HeatTimesComponent, IconPanelComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [HeatTimesComponent, IconPanelComponent, TranslatePipe]
 })
 export class EventListEventComponent implements OnInit {
   private router = inject(Router);

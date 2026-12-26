@@ -4,8 +4,7 @@ import {WidgetMeetingLargeComponent} from './widget-meeting-large.component';
 
 import {provideHttpClientTesting} from "@angular/common/http/testing";
 import {MatIconModule} from "@angular/material/icon";
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 import {provideRouter} from "@angular/router";
 import {routes} from "../../../../../app.routes";
 
@@ -17,8 +16,8 @@ describe('WidgetMeetingLargeComponent', () => {
     await TestBed.configureTestingModule({
         imports: [
         MatIconModule,
-        TranslateModule.forRoot(), WidgetMeetingLargeComponent],
-        providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
+        WidgetMeetingLargeComponent],
+        providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting(), provideRouter(routes)]
 })
     .compileComponents();
 

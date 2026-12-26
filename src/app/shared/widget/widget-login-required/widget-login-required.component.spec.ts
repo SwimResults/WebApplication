@@ -3,8 +3,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {WidgetLoginRequiredComponent} from './widget-login-required.component';
 import {OAuthModule} from "angular-oauth2-oidc";
 import {provideHttpClientTesting} from "@angular/common/http/testing";
-import {TranslateModule} from "@ngx-translate/core";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
 
 describe('WidgetLoginRequiredComponent', () => {
   let component: WidgetLoginRequiredComponent;
@@ -13,8 +12,8 @@ describe('WidgetLoginRequiredComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
     imports: [OAuthModule.forRoot(),
-        TranslateModule.forRoot(), WidgetLoginRequiredComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+        WidgetLoginRequiredComponent],
+    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
 

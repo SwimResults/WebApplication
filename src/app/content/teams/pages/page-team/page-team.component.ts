@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../core/service/route.service";
@@ -8,7 +8,7 @@ import {PanelComponent} from '../../../../shared/elements/panel/panel.component'
 import {MatIcon} from '@angular/material/icon';
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
 import {ListViewComponent} from '../../../../shared/elements/list/list-view/list-view.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
 import {isNotFound} from '../../../../core/function/error.functions';
 import {Athlete, Team, IListTile, AthleteService, TeamService, RefreshListRequest, TeamAthleteListTile, FetchingModel} from '@swimresults/angular';
@@ -17,6 +17,7 @@ import {Athlete, Team, IListTile, AthleteService, TeamService, RefreshListReques
     selector: 'sr-page-team',
     templateUrl: './page-team.component.html',
     styleUrls: ['./page-team.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         LoadErrorComponent, SpinnerComponent,
         TeamProfileIntroComponent,
@@ -24,7 +25,7 @@ import {Athlete, Team, IListTile, AthleteService, TeamService, RefreshListReques
         MatIcon,
         BtnComponent,
         ListViewComponent,
-        TranslateModule
+        TranslatePipe
     ]
 })
 export class PageTeamComponent implements OnInit, OnDestroy {

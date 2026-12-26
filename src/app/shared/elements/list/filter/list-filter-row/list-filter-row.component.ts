@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Output} from '@angular/core';
+import {Component, EventEmitter, Output, ChangeDetectionStrategy} from '@angular/core';
 import {SearchFormComponent} from '../../../search-form/search-form.component';
 import {ListFilterRequest} from '@swimresults/angular';
 
@@ -6,6 +6,7 @@ import {ListFilterRequest} from '@swimresults/angular';
     selector: 'sr-list-filter-row',
     templateUrl: './list-filter-row.component.html',
     styleUrls: ['./list-filter-row.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SearchFormComponent]
 })
 export class ListFilterRowComponent {

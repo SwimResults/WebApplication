@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from "rxjs";
 import {RouteService} from "../../../../../core/service/route.service";
 import {MeetingImpl, Team} from '@swimresults/angular';
@@ -6,6 +6,7 @@ import {MeetingImpl, Team} from '@swimresults/angular';
 @Component({
     selector: 'sr-widget-map-medium',
     templateUrl: './widget-map-medium.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./widget-map-medium.component.scss']
 })
 export class WidgetMapMediumComponent implements OnDestroy {

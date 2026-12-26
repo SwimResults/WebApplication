@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {
     StatsParticipantsAgesComponent
 } from "../../components/stats-participants-ages/stats-participants-ages.component";
@@ -9,6 +9,7 @@ import {
     imports: [
         StatsParticipantsAgesComponent
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./page-stats-event.component.scss']
 })
 export class PageStatsEventComponent {

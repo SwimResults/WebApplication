@@ -1,17 +1,18 @@
-import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.component';
 import {MatIcon} from '@angular/material/icon';
 import {NoContentComponent} from '../../../../shared/elements/no-content/no-content.component';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {IconBtnComponent} from '../../../../shared/elements/buttons/icon-btn/icon-btn.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {MeetingPart, EventService, HeatService, MeetingImpl, Heat, HeatImpl} from '@swimresults/angular';
 
 @Component({
     selector: 'sr-admin-event-list',
     templateUrl: './admin-event-list.component.html',
     styleUrls: ['./admin-event-list.component.scss'],
-    imports: [BtnComponent, MatIcon, NoContentComponent, PanelComponent, IconBtnComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [BtnComponent, MatIcon, NoContentComponent, PanelComponent, IconBtnComponent, TranslatePipe]
 })
 export class AdminEventListComponent implements OnInit {
     private eventService = inject(EventService);

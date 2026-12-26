@@ -1,7 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {SpinnerComponent} from '../../../../shared/elements/spinner/spinner.component';
 import {MeetingListTileComponent} from '../meeting-list-tile/meeting-list-tile.component';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {LoadErrorComponent} from '../../../../shared/elements/load-error/load-error.component';
 import {MeetingImpl, MeetingStates, MeetingService, FetchingModel} from '@swimresults/angular';
 
@@ -9,7 +9,8 @@ import {MeetingImpl, MeetingStates, MeetingService, FetchingModel} from '@swimre
     selector: 'sr-meeting-list',
     templateUrl: './meeting-list.component.html',
     styleUrls: ['./meeting-list.component.scss'],
-    imports: [LoadErrorComponent, SpinnerComponent, MeetingListTileComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadErrorComponent, SpinnerComponent, MeetingListTileComponent, TranslatePipe]
 })
 export class MeetingListComponent implements OnInit{
   private meetingService = inject(MeetingService);

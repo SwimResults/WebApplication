@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MatDialog} from "@angular/material/dialog";
 import {AdminImportTextDialogComponent} from "./admin-import-text-dialog.component";
@@ -6,7 +6,7 @@ import {BtnComponent} from '../../../../shared/elements/buttons/btn/btn.componen
 import {MatIcon} from '@angular/material/icon';
 import {PanelComponent} from '../../../../shared/elements/panel/panel.component';
 import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslatePipe} from '@ngx-translate/core';
 import {EventService, FileService, MeetingImpl, MeetingEvent, ImportFileRequest, ImportFileService} from '@swimresults/angular';
 
 interface FileList {
@@ -20,7 +20,8 @@ interface FileList {
     selector: 'sr-admin-import-tool',
     templateUrl: './admin-import-tool.component.html',
     styleUrls: ['./admin-import-tool.component.scss'],
-    imports: [BtnComponent, MatIcon, PanelComponent, ReactiveFormsModule, MatRadioGroup, MatRadioButton, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [BtnComponent, MatIcon, PanelComponent, ReactiveFormsModule, MatRadioGroup, MatRadioButton, TranslatePipe]
 })
 export class AdminImportToolComponent implements OnInit {
     private eventService = inject(EventService);
