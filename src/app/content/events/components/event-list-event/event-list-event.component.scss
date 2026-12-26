@@ -12,6 +12,23 @@ sr-icon-panel {
     width: 45px;
 }
 
+.time-known {
+    display: block;
+}
+
+.time-not-set:only-child {
+    margin-top: 10px;
+}
+
+.time-not-set {
+    display: block;
+    color: colors.$color-text-gray;
+}
+
+.event-current {
+    background-color: rgba(colors.$color-sr-second, 0.12);
+}
+
 sr-icon-panel {
     z-index: 1;
     margin-left: 45px;
@@ -46,6 +63,10 @@ sr-icon-panel {
   .event-heats {
     display: block;
     color: colors.$color-text-gray;
+
+    sr-badge {
+      margin-left: 6px;
+    }
   }
 
   mat-icon,

@@ -10,12 +10,20 @@
             {{ 'EVENT.LIST.NO_EVENTS_MESSAGE' | translate }}
     </sr-no-content>
     }
+    @if (canJump()) {
+        <sr-btn (btnClick)="jumpToCurrentEvent()">
+            <mat-icon>arrow_downward</mat-icon>
+            {{ (running ? 'EVENT.LIST.JUMP_CURRENT' : 'EVENT.LIST.JUMP_NEXT') | translate }}
+        </sr-btn>
+    }
     @for (part of parts; track part) {
     <sr-event-list-part
         [part]="part"
         [meetingId]="meetingId"
         [meeting]="meeting"
         [incidents]="incidents"
+        [currentEvent]="running ? currentEvent : undefined"
+        (loaded)="onPartLoaded()"
     ></sr-event-list-part>
     }
 }

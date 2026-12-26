@@ -1,6 +1,13 @@
 @if (part) {
-    @if (part.number) {
-        <h2>{{ 'EVENT.LIST.PART_TITLE' | translate }} {{ part.number }}</h2>
+    @if (part.number || days.length) {
+        <h2>
+            @if (part.number) {
+                <span>{{ 'EVENT.LIST.PART_TITLE' | translate }} {{ part.number }}</span>
+            }
+            @if (days.length) {
+                <span class="part-date">{{ getDate() }}</span>
+            }
+        </h2>
     }
     @if (!fetchingHeats.fetching) {
         <sr-panel>
@@ -14,6 +21,8 @@
                     }
                 }
                 <sr-event-list-event
+                    [id]="'event-' + ev.number"
+                    [current]="!!ev.number && ev.number === currentEvent"
                     [event]="ev"
                     [heatInfo]="heats.get(ev.number ?? 0)"
                     [clickable]="meeting.hasData()"
